@@ -8,7 +8,6 @@ import ArrowIcon from '@/components/ui/ArrowIcon';
 import ProjectVisual, {
   ProjectGallery,
 } from '@/components/screens/project/ProjectVisual';
-import GameCovers from '@/components/screens/project/GameCovers';
 
 import LinkButton from '@/ui/button/LinkButton';
 
@@ -70,27 +69,6 @@ const ProjectPage: NextPage<ProjectPageProps> = ({
         </header>
 
         <ProjectGallery slug={project.slug} en={en} />
-
-        {project.slug === 'igaming' && (
-          <div className={styles.visual}>
-            <div className={styles.gameArt}>
-              <div className={styles.artIntro}>
-                <span>iGaming</span>
-                <strong>
-                  {en
-                    ? 'Platform, games and integrations'
-                    : 'Платформа, игры и интеграции'}
-                </strong>
-                <p>
-                  {en
-                    ? 'Full-stack development, architecture and service evolution'
-                    : 'Full-stack разработка, архитектура и развитие сервисов'}
-                </p>
-              </div>
-              <GameCovers />
-            </div>
-          </div>
-        )}
 
         {cases.length > 0 && project.slug !== 'igaming' && (
           <div className={styles.cases}>
