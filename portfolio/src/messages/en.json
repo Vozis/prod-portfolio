@@ -1,0 +1,54 @@
+{
+  "nav": {
+    "design": "Design",
+    "projects": "Projects",
+    "about": "About",
+    "contacts": "Contact",
+    "menu": "Menu"
+  },
+  "home": {
+    "title": "I build digital products",
+    "accent": "end to end.",
+    "lead": "From interfaces and business logic to integrations, infrastructure and AI tools. I build and develop products people use every day.",
+    "projects": "Explore projects",
+    "ai": "AI experience",
+    "featured": "Selected work",
+    "details": "View project",
+    "previous": "Previous project",
+    "next": "Next project",
+    "name": "Ilya Sizov"
+  },
+  "projects": {
+    "title": "Projects",
+    "intro": "Platforms, services and applications I have worked on, from interfaces and business logic to integrations and infrastructure.",
+    "more": "View project",
+    "back": "All projects",
+    "role": "Role",
+    "tech": "Technology",
+    "links": "Links",
+    "next": "Next project",
+    "visit": "Visit website",
+    "contribution": "My contribution",
+    "summary": "Game providers and payments, Go games, analytics and the evolution of the microservice architecture.",
+    "site": "Project website: vega.bet",
+    "cases": "Challenges and solutions",
+    "task": "Challenge",
+    "solution": "Solution"
+  },
+  "settings": {
+    "theme": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "language": "Language"
+  },
+  "design": {
+    "more": "Show more",
+    "loading": "Loading…",
+    "retry": "Could not load designs. Try again"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "home": "Back home"
+  }
+}
