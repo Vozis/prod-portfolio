@@ -1,23 +1,23 @@
 import { FC } from 'react';
+import { useRouter } from 'next/router';
 
 import Collection from '@/ui/collection/Collection';
-import Description from '@/ui/typography/Description';
-import Heading from '@/ui/typography/Heading';
 
 import Meta from '@/utils/meta/Meta';
 
 import styles from './Design.module.scss';
+import pageStyles from '@/screens/projects/Projects.module.scss';
 
 const Design: FC = () => {
+  const en = useRouter().locale === 'en';
   return (
-    <Meta title={'Home'} description={'Design projects'}>
+    <Meta title={en ? 'Design' : 'Дизайн'} description={en ? 'Interface design projects by Ilya Sizov.' : 'Дизайн интерфейсов Ильи Сизова.'}>
       <div className={styles.wrapper}>
-        <Heading title={'Design'} />
-        <Description>
-          Первым делом я, как Frontend разработчик, решил приобщиться к делу
-          дизайнера, понять как начинаются первые шаги в разработке будущего
-          проекта. Здесь я приобрел навыки работы с Figma, познал верстку и CSS.
-        </Description>
+        <header className={pageStyles.hero}>
+          <p className={pageStyles.eyebrow}>{en ? 'Portfolio' : 'Портфолио'}</p>
+          <h1>{en ? 'Design' : 'Дизайн'}<span>.</span></h1>
+          <p className={pageStyles.lead}>{en ? 'Interfaces, visual concepts and experiments in Figma. A look at how ideas take shape before they become working products.' : 'Интерфейсы, визуальные решения и эксперименты в Figma. Здесь идеи приобретают форму, прежде чем стать работающими продуктами.'}</p>
+        </header>
         <Collection />
       </div>
     </Meta>

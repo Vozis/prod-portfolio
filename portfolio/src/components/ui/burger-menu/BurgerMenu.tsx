@@ -5,9 +5,12 @@ import styles from './BurgerMenu.module.scss';
 
 const BurgerMenu: FC<
   { isOpen: boolean } & React.HTMLAttributes<HTMLButtonElement>
-> = ({ className, onClick, isOpen }) => {
+> = ({ className, onClick, isOpen, ...props }) => {
   return (
     <button
+      {...props}
+      type="button"
+      aria-expanded={isOpen}
       onClick={onClick}
       className={cn(className, styles.burger, {
         [styles.open]: isOpen,

@@ -2,9 +2,9 @@ import { FaGoogle } from '@react-icons/all-files/fa/FaGoogle';
 import { FaTelegram } from '@react-icons/all-files/fa/FaTelegram';
 import { FaWhatsapp } from '@react-icons/all-files/fa/FaWhatsapp';
 import cn from 'clsx';
+import { useTranslations } from 'next-intl';
 import Link from 'next/link';
-import React, { FC, useRef, useState } from 'react';
-import { useLockedBody } from 'usehooks-ts';
+import React, { FC, useEffect, useRef, useState } from 'react';
 
 import Menu from '@/layout/Navigation/header-menu/Menu';
 import { headerMenu } from '@/layout/Navigation/header-menu/menu.data';
@@ -14,9 +14,27 @@ import BurgerMenu from '@/ui/burger-menu/BurgerMenu';
 import { useMediaQuery } from '@/hooks/useMediaQueries';
 
 import styles from './Navigation.module.scss';
+import Preferences from './Preferences';
 
 const Navigation: FC = () => {
-  const isMobile = useMediaQuery('(max-width:650px)');
+  const t = useTranslations('nav');
+  const localizedMenu = {
+    ...headerMenu,
+    items: headerMenu.items.map(item => ({
+      ...item,
+      title:
+        item.link === '/design'
+          ? t('design')
+          : item.link === '/projects'
+            ? t('projects')
+            : item.link === '/about'
+              ? t('about')
+              : item.link === '/contacts'
+                ? t('contacts')
+                : item.title,
+    })),
+  };
+  const isMobile = useMediaQuery('(max-width:900px)');
   const navRef = useRef<HTMLDivElement>(null);
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
 
@@ -24,21 +42,37 @@ const Navigation: FC = () => {
     setIsMenuOpen(!isMenuOpen);
   };
 
-  useLockedBody(isMenuOpen, 'root');
-
-  // useOnClickOutside(navRef, () => {
-  //   if (isMenuOpen) {
-  //     setIsMenuOpen(!isMenuOpen);
-  //   }
-  // });
+  useEffect(() => {
+    if (!isMobile || !isMenuOpen) return;
+    const onEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsMenuOpen(false);
+    };
+    document.addEventListener('keydown', onEscape);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onEscape);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isMenuOpen, isMobile]);
 
   return (
     <header className={cn(styles.navigation, 'grid-in-header')}>
       {isMobile && (
+        <Link
+          href="/"
+          className={styles.mobileLogo}
+          onClick={() => setIsMenuOpen(false)}
+        >
+          IlyaSizov
+        </Link>
+      )}
+      {isMobile && (
         <BurgerMenu
-          className={'absolute top-0.5 right-0.5 z-20'}
+          aria-label={t('menu')}
+          className={styles.mobileMenuButton}
           isOpen={isMenuOpen}
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          onClick={toggleMenu}
         />
       )}
       <nav>
@@ -56,31 +90,38 @@ const Navigation: FC = () => {
           })}
           ref={navRef}
         >
-          {/*<Menu*/}
-          {/*  clickHandler={() => setIsMenuOpen(false)}*/}
-          {/*  menu={headerMenuLeft}*/}
-          {/*/>*/}
-          <Link href={'/'} className={styles.logo}>
-            IlyaSizov
-          </Link>
-          {/*<Menu*/}
-          {/*  clickHandler={() => setIsMenuOpen(false)}*/}
-          {/*  menu={headerMenuRight}*/}
-          {/*/>*/}
-          <Menu clickHandler={() => setIsMenuOpen(false)} menu={headerMenu} />
+          {!isMobile && (
+            <Link href={'/'} className={styles.logo}>
+              IlyaSizov
+            </Link>
+          )}
+          <Menu
+            clickHandler={() => setIsMenuOpen(false)}
+            menu={localizedMenu}
+          />
+          <Preferences />
           {isMobile && (
             <div className={styles.socials}>
-              <a href={'mailto:sizov.ilya1996@gmail.com'} target={'_blank'}>
+              <a
+                aria-label="Email"
+                href={'mailto:sizov.ilya1996@gmail.com'}
+                target={'_blank'}
+              >
                 <FaGoogle />
-                {/*<MaterialIcon name={'FaGoogle'} />*/}
               </a>
-              <a href={'https://wa.me/79994643719'} target={'_blank'}>
+              <a
+                aria-label="WhatsApp"
+                href={'https://wa.me/79994643719'}
+                target={'_blank'}
+              >
                 <FaWhatsapp />
-                {/*<MaterialIcon name={'FaWhatsapp'} />*/}
               </a>
-              <a href={'https://tlgg.ru/IlyaaSizov'} target={'_blank'}>
+              <a
+                aria-label="Telegram"
+                href={'https://t.me/IlyaaSizov'}
+                target={'_blank'}
+              >
                 <FaTelegram />
-                {/*<MaterialIcon name={'FaTelegram'} />*/}
               </a>
             </div>
           )}

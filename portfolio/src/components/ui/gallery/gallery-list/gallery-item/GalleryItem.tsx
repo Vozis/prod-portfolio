@@ -5,7 +5,7 @@ import { FC } from 'react';
 import Badge from '@/ui/badge/Badge';
 import { SubHeading } from '@/ui/typography/SubHeading';
 
-import image from '@/assets/images/23.jpg';
+import image from '@/assets/images/23.webp';
 
 const GalleryItem: FC = () => {
   return (
@@ -23,8 +23,6 @@ const GalleryItem: FC = () => {
         />
       </Link>
       <div className={'flex gap-6'}>
-        {/*<LinkButton title={'Github'} link={''}  />*/}
-        {/*<LinkButton title={'Github'} />*/}
       </div>
     </div>
   );

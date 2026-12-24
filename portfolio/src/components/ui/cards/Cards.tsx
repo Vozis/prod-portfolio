@@ -1,190 +1,256 @@
-import { Variants, motion } from 'framer-motion';
-import parse from 'html-react-parser';
+import { useTranslations } from 'next-intl';
 import Image from 'next/image';
-import React, { FC, useState } from 'react';
-import { useInView } from 'react-intersection-observer';
-import { useLockedBody } from 'usehooks-ts';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+import { FC, useMemo, useState } from 'react';
 
-import LinkButton from '@/ui/button/LinkButton';
-import { useCards } from '@/ui/cards/UseCards';
+import GameCovers from '@/components/screens/project/GameCovers';
+
+import { IProjectItem } from '@/shared/types/projects.interface';
+
+import { projectsData } from '@/store/projects.data';
 
 import { onlyText } from '@/utils/text/clearText';
 
 import styles from './Cards.module.scss';
+import { translateProject } from '@/content/projects/en/overview';
+
+type FilterKey = 'all' | 'platforms' | 'bots' | 'earlier';
+type CardTone = 'burgundy' | 'soft' | 'blush' | 'dark' | 'surface';
+
+const BOT_SLUGS = new Set([
+  'mhs-chat-summary-bot',
+  'mhs-lead-bot',
+  'telegram-school-bot',
+]);
+const EARLIER_SLUGS = new Set(['v-sporte', 'online-cinema', 'wedding']);
+
+const BENTO_ORDER = [
+  'aipie',
+  'aipie-beauty',
+  'recompro',
+  'mhs-one',
+  'mhs-erp',
+  'igaming',
+  'parts',
+  'the-mhs',
+  'mhs-chat-summary-bot',
+  'mhs-lead-bot',
+  'telegram-school-bot',
+  'v-sporte',
+  'online-cinema',
+  'wedding',
+];
+
+const WIDE_SLUGS = new Set([
+  'aipie',
+  'recompro',
+  'igaming',
+  'parts',
+  'mhs-chat-summary-bot',
+  'v-sporte',
+  'wedding',
+]);
+
+const CARD_TONE: Record<string, CardTone> = {
+  aipie: 'dark',
+  'aipie-beauty': 'blush',
+  recompro: 'burgundy',
+  'mhs-one': 'soft',
+  'mhs-erp': 'surface',
+  igaming: 'dark',
+  parts: 'blush',
+  'the-mhs': 'surface',
+  'mhs-chat-summary-bot': 'soft',
+  'mhs-lead-bot': 'surface',
+  'telegram-school-bot': 'blush',
+  'v-sporte': 'surface',
+  'online-cinema': 'soft',
+  wedding: 'surface',
+};
+
+const HIGHLIGHTS: Record<string, { ru: string[]; en: string[] }> = {
+  recompro: {
+    ru: ['Учёт объектов', 'Документооборот', 'Своя почта', 'DevOps'],
+    en: ['Real estate', 'Documents', 'Own mail', 'DevOps'],
+  },
+  igaming: {
+    ru: ['Go & gRPC', 'ClickHouse', 'NATS', 'RabbitMQ'],
+    en: ['Go & gRPC', 'ClickHouse', 'NATS', 'RabbitMQ'],
+  },
+  'mhs-one': {
+    ru: ['Модульное ядро', 'Транскрибация', 'AI-сводки'],
+    en: ['Modular core', 'Transcription', 'AI summaries'],
+  },
+  parts: {
+    ru: ['B2B-каталог', 'Заказы', 'VIN-боты'],
+    en: ['B2B catalog', 'Orders', 'VIN bots'],
+  },
+  'mhs-chat-summary-bot': {
+    ru: ['Telegram · Go', 'AI-сводки', 'Ссылки на сообщения'],
+    en: ['Telegram · Go', 'AI summaries', 'Message links'],
+  },
+};
+
+const artwork: Record<string, string[]> = {
+  aipie: ['/images/projects/aipie-app/1-desktop.webp'],
+  'v-sporte': ['/images/projects/sport/sport-main.webp'],
+  'online-cinema': ['/images/projects/cinema/cinema.webp'],
+  wedding: ['/images/projects/wedding/wedding-main.webp'],
+};
 
 const Cards: FC = () => {
-  const { ref, inView } = useInView();
-  const [selectedId, setSelectedId] = useState<number | null>(null);
-  const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
+  const { locale } = useRouter();
+  const en = locale === 'en';
+  const t = useTranslations('projects');
+  const [filter, setFilter] = useState<FilterKey>('all');
 
-  const handleModalOpen = (id: number) => {
-    setSelectedId(id);
-    setIsModalOpen(!isModalOpen);
-  };
+  const orderedProjects = useMemo(() => {
+    const localized = projectsData.map(original =>
+      en ? translateProject(original) : original,
+    );
+    const orderIndex = new Map(BENTO_ORDER.map((slug, idx) => [slug, idx]));
+    return [...localized].sort(
+      (a, b) =>
+        (orderIndex.get(a.slug) ?? 999) - (orderIndex.get(b.slug) ?? 999),
+    );
+  }, [en]);
 
-  useLockedBody(isModalOpen, 'root');
-
-  const { projects, isLoading } = useCards();
-
-  const rectangle: Variants = {
-    initial: {
-      opacity: 0,
-      background: 'black',
+  const filters: { key: FilterKey; label: string; count: number }[] = [
+    { key: 'all', label: en ? 'All' : 'Все', count: orderedProjects.length },
+    {
+      key: 'platforms',
+      label: en ? 'Platforms & Web' : 'Платформы и веб',
+      count: orderedProjects.filter(
+        p => !BOT_SLUGS.has(p.slug) && !EARLIER_SLUGS.has(p.slug),
+      ).length,
     },
-    card: {
-      opacity: 1,
-      background: '#E03774',
+    {
+      key: 'bots',
+      label: en ? 'Bots & AI' : 'Боты и AI',
+      count: orderedProjects.filter(p => BOT_SLUGS.has(p.slug)).length,
     },
-    modal: {
-      opacity: 1,
-      background: '#880B41',
+    {
+      key: 'earlier',
+      label: en ? 'Earlier work' : 'Ранние',
+      count: orderedProjects.filter(p => EARLIER_SLUGS.has(p.slug)).length,
     },
+  ];
+
+  const visibleProjects = useMemo(() => {
+    if (filter === 'platforms') {
+      return orderedProjects.filter(
+        p => !BOT_SLUGS.has(p.slug) && !EARLIER_SLUGS.has(p.slug),
+      );
+    }
+    if (filter === 'bots') {
+      return orderedProjects.filter(p => BOT_SLUGS.has(p.slug));
+    }
+    if (filter === 'earlier') {
+      return orderedProjects.filter(p => EARLIER_SLUGS.has(p.slug));
+    }
+    return orderedProjects;
+  }, [filter, orderedProjects]);
+
+  const useBentoSpans = filter === 'all' || filter === 'platforms';
+
+  const renderCard = (item: IProjectItem) => {
+    const isWide = useBentoSpans && WIDE_SLUGS.has(item.slug);
+    const tone = CARD_TONE[item.slug] ?? 'surface';
+    const images = artwork[item.slug] ?? [];
+    const isIgaming = item.slug === 'igaming';
+    const highlights = HIGHLIGHTS[item.slug]
+      ? en
+        ? HIGHLIGHTS[item.slug].en
+        : HIGHLIGHTS[item.slug].ru
+      : [];
+
+    return (
+      <article
+        key={item.id}
+        className={`${styles.card} ${styles[`tone_${tone}`]} ${isWide ? styles.wide : ''} ${isIgaming ? styles.igaming : ''} ${images.length > 0 || isIgaming ? styles.hasImage : ''}`}
+      >
+        <Link href={`/projects/${item.slug}`} className={styles.cardLink}>
+          {isIgaming && (
+            <div className={styles.imageContainer}>
+              <GameCovers />
+            </div>
+          )}
+          {images.length > 0 && (
+            <div
+              className={`${styles.imageContainer} ${images.length > 1 ? styles.dualImages : ''}`}
+            >
+              {images.map(src => (
+                <div key={src} className={styles.imageFrame}>
+                  <Image
+                    src={src}
+                    alt=""
+                    fill
+                    sizes={
+                      isWide
+                        ? '(max-width: 768px) 100vw, 280px'
+                        : '(max-width: 768px) 100vw, 200px'
+                    }
+                  />
+                </div>
+              ))}
+            </div>
+          )}
+
+          <div className={styles.content}>
+            <p className={styles.category}>{item.category}</p>
+            <h2 className={styles.header}>{item.title}</h2>
+            <p className={styles.description}>
+              {onlyText(item.shortDescription)}
+            </p>
+
+            {highlights.length > 0 && (
+              <ul
+                className={styles.highlights}
+                aria-label={en ? 'Key areas' : 'Ключевые направления'}
+              >
+                {highlights.map(chip => (
+                  <li key={chip}>{chip}</li>
+                ))}
+              </ul>
+            )}
+
+            <span className={styles.more}>
+              <span>{t('more')}</span>
+              <span className={styles.arrow} aria-hidden="true">
+                →
+              </span>
+            </span>
+          </div>
+        </Link>
+      </article>
+    );
   };
 
   return (
-    <motion.div
-      className={styles.cards}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-    >
-      {projects?.items.map(item => (
-        <React.Fragment key={item.id}>
-          <motion.div
-            key={item.id}
-            whileHover={{
-              scale: 1.02,
-              transition: { type: 'just', duration: 0.3 },
-            }}
-            style={{
-              borderRadius: '30px',
-            }}
-            transition={{
-              layout: { duration: 0.7, type: 'spring' },
-            }}
-            variants={rectangle}
-            animate={selectedId === item.id && isModalOpen ? 'modal' : 'card'}
-            layoutId={item.id.toString()}
-            onClick={() => handleModalOpen(item.id)}
-            className={
-              selectedId === item.id && isModalOpen ? styles.modal : styles.card
-            }
+    <div className={styles.wrapper}>
+      <div
+        className={styles.filters}
+        role="group"
+        aria-label={en ? 'Filter projects' : 'Фильтр проектов'}
+      >
+        {filters.map(item => (
+          <button
+            key={item.key}
+            type="button"
+            aria-pressed={filter === item.key}
+            onClick={() => setFilter(item.key)}
+            className={`${styles.filterTab} ${filter === item.key ? styles.activeTab : ''}`}
           >
-            <motion.div
-              style={{
-                borderRadius:
-                  selectedId === item.id && isModalOpen ? '0px' : '30px',
-              }}
-              layout={'position'}
-              className={styles.imageContainer}
-            >
-              <Image
-                src={item.imageUrl}
-                alt={item.title}
-                fill
-                className={'image-like-bg'}
-              />
-              {/*<MdCancel className={'text-5xl text-black absolute'}/>*/}
-              <motion.div className={styles.linkActions}>
-                {item.links.map((item, index) => (
-                  <LinkButton key={index} link={item} className={''} />
-                ))}
-              </motion.div>
-            </motion.div>
-            <motion.div layout={'position'} className={styles.content}>
-              <motion.h2 layout={'position'} className={styles.header}>
-                {item.title}
-              </motion.h2>
-              <motion.h3 layout={'position'} className={styles.category}>
-                {selectedId === item.id && isModalOpen
-                  ? parse(item.category)
-                  : onlyText(item.category, 30)}
-              </motion.h3>
-              <motion.div layout={'position'} className={styles.description}>
-                {selectedId === item.id && isModalOpen
-                  ? parse(item.description)
-                  : onlyText(item.description, 100)}
-              </motion.div>
-            </motion.div>
-          </motion.div>
-        </React.Fragment>
-      ))}
-      <motion.div
-        className={styles.cover}
-        onClick={() => {
-          setSelectedId(null);
-          setIsModalOpen(false);
-        }}
-        animate={{
-          opacity: isModalOpen ? 0.3 : 0,
-          display: isModalOpen ? 'block' : 'none',
-        }}
-      />
-    </motion.div>
+            <span>{item.label}</span>
+            <span className={styles.filterCount}>{item.count}</span>
+          </button>
+        ))}
+      </div>
+
+      <div className={styles.bentoGrid}>{visibleProjects.map(renderCard)}</div>
+    </div>
   );
 };
 
 export default Cards;
-
-{
-  /*<AnimatePresence>*/
-}
-{
-  /*  {selectedId === item.id && (*/
-}
-{
-  /*    <motion.div*/
-}
-{
-  /*      transition={{*/
-}
-{
-  /*        duration: 0.7,*/
-}
-{
-  /*        type: 'spring',*/
-}
-{
-  /*      }}*/
-}
-{
-  /*      layoutId={selectedId.toString()}*/
-}
-{
-  /*      className={styles.modal}*/
-}
-{
-  /*      style={{*/
-}
-{
-  /*        borderRadius: '30px',*/
-}
-{
-  /*      }}*/
-}
-{
-  /*    >*/
-}
-{
-  /*      <motion.h2>{item.title}</motion.h2>*/
-}
-{
-  /*      <motion.p>{item.description}</motion.p>*/
-}
-{
-  /*      <motion.button onClick={() => setSelectedId(null)}>*/
-}
-{
-  /*        Закрыть*/
-}
-{
-  /*      </motion.button>*/
-}
-{
-  /*    </motion.div>*/
-}
-{
-  /*  )}*/
-}
-{
-  /*</AnimatePresence>*/
-}

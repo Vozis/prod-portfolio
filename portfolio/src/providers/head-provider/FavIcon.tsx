@@ -65,21 +65,6 @@ const FavIcon: FC = () => {
         sizes="152x152"
         href="/favicons/apple-icon-152x152.png"
       />
-      {/*<link*/}
-      {/*  rel="apple-touch-icon"*/}
-      {/*  sizes="167x167"*/}
-      {/*  href="/favicons/apple-icon-167x167.png"*/}
-      {/*/>*/}
-      {/*<link*/}
-      {/*  rel="apple-touch-icon"*/}
-      {/*  sizes="180x180"*/}
-      {/*  href="/favicons/apple-icon-180x180.png"*/}
-      {/*/>*/}
-      {/*<link*/}
-      {/*  rel="apple-touch-icon"*/}
-      {/*  sizes="1024x1024"*/}
-      {/*  href="/favicons/apple-icon-1024x1024.png"*/}
-      {/*/>*/}
     </>
   );
 };

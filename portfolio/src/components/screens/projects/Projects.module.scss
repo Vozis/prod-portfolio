@@ -1,3 +1,39 @@
-.projects {
-  @apply flex-col flex gap-6 md:gap-8 lg:gap-10 items-start px-layout max-md:px-5 max-sm:px-4;
+.page {
+  width: 100%;
+  padding: 0 clamp(16px, 4vw, 44px) 64px;
 }
+
+.hero {
+  padding: clamp(36px, 6vw, 80px) 0 clamp(28px, 4vw, 44px);
+  max-width: 860px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.hero h1 {
+  margin-top: 20px;
+  font-size: clamp(2.5rem, 6vw, 4.6rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+
+.lead {
+  margin-top: 20px;
+  max-width: 44ch;
+  font-size: clamp(1.02rem, 1.6vw, 1.25rem);
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.marqueeWrap {
+  margin-bottom: clamp(28px, 4vw, 44px);
+  padding: 14px 0;
+}
+.hero h1 span { color: var(--accent); }

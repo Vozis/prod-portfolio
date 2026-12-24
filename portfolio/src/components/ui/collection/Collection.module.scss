@@ -1,14 +1,26 @@
 .collection {
   box-sizing: border-box;
   justify-items: stretch;
-  grid-template-columns: repeat(auto-fit,minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   @apply grid gap-10 transition-all duration-300;
 }
 
 .skeletonCard {
   @apply h-96 self-stretch rounded-3xl;
 
-  @media (any-hover: hover) {
-    @apply h-48;
+  @media (hover: hover) and (min-width: 701px) {
+    @apply h-60;
+  }
+}
+.more {
+  display: block;
+  margin: 32px auto 0;
+  padding: 14px 24px;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--surface);
+  font-weight: 600;
+  &:disabled {
+    opacity: 0.65;
   }
 }

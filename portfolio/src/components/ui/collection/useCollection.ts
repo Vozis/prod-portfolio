@@ -1,4 +1,7 @@
-import { useInfiniteQuery } from 'react-query';
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { AxiosResponse } from 'axios';
+
+import { IDesignItems } from '@/shared/types/design-item.types';
 
 import { DesignService } from '@/services/design.service';
 
@@ -9,15 +12,15 @@ export const useCollection = () => {
     fetchPreviousPage,
     isLoading,
     hasNextPage,
-    isSuccess,
+    isError,
+    refetch,
     isFetchingNextPage,
-  } = useInfiniteQuery(
-    ['get-design-items'],
-    ({ pageParam = 1 }) => DesignService.getAll(pageParam),
-    {
-      getNextPageParam: lastPage => lastPage.data.nextPage ?? undefined,
-    },
-  );
+  } = useInfiniteQuery<AxiosResponse<IDesignItems>, Error>({
+    queryKey: ['get-design-items'],
+    queryFn: ({ pageParam = 1 }) => DesignService.getAll(String(pageParam)),
+    getNextPageParam: lastPage => lastPage.data.nextPage ?? undefined,
+    initialPageParam: 1,
+  });
 
   return {
     items,
@@ -25,7 +28,8 @@ export const useCollection = () => {
     fetchNextPage,
     fetchPreviousPage,
     hasNextPage,
-    isSuccess,
+    isError,
+    refetch,
     isFetchingNextPage,
   };
 };

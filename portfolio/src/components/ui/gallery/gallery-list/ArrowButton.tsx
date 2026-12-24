@@ -9,7 +9,6 @@ interface IArrowButton extends React.HTMLAttributes<HTMLDivElement> {
   clickHandler?: () => void;
 }
 
-// const ArrowButton = forwardRef<IArrowButton>(({}, ref) => {});
 
 const ArrowButton: FC<IArrowButton> = ({
   className,
@@ -28,13 +27,14 @@ const ArrowButton: FC<IArrowButton> = ({
 
   return (
     <button
+      type="button"
+      aria-label={isPrev ? "Предыдущий проект" : "Следующий проект"}
       onClick={handeClick}
       className={cn('flex justify-center items-center text-red-500 text-3xl', {
         ['text-gray-500']: isTrue,
       })}
     >
       {isPrev ? <FaArrowUp /> : <FaArrowDown />}
-      {/*<MaterialIcon name={isPrev ? 'FaArrowUp' : 'FaArrowDown'} />*/}
     </button>
   );
 };

@@ -1,4 +1,1 @@
-.wrapper {
-  box-sizing: border-box;
-  @apply flex flex-col gap-4 md:gap-6 px-layout max-md:px-5 max-sm:px-4;
-}
+.wrapper { width: 100%; padding: 0 clamp(16px, 4vw, 44px) 64px; }

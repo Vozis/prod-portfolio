@@ -1,3 +1,21 @@
 .error {
-@apply flex justify-center items-center h-[100vh] px-layout max-md:px-5 max-sm:px-4;
+  padding: clamp(64px, 14vh, 160px) clamp(16px, 4vw, 44px);
+  font-weight: 700;
+  p,
+  span {
+    color: var(--accent);
+  }
+  h1 {
+    font-size: clamp(2.25rem, 7vw, 5.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    margin: 18px 0 36px;
+  }
+  a {
+    display: inline-block;
+    border-radius: 999px;
+    padding: 14px 22px;
+    background: var(--text);
+    color: var(--surface);
+  }
 }

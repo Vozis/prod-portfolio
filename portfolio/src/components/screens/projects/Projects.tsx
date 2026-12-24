@@ -1,27 +1,32 @@
+import { useRouter } from 'next/router';
 import { FC } from 'react';
+import { useTranslations } from 'next-intl';
 
 import Cards from '@/ui/cards/Cards';
 import MarqueeEl from '@/ui/marquee/MarqueeEl';
 import { marqueeData } from '@/ui/marquee/marquee.data';
-import Description from '@/ui/typography/Description';
-import Heading from '@/ui/typography/Heading';
 
 import Meta from '@/utils/meta/Meta';
 
 import styles from './Projects.module.scss';
 
 const Projects: FC = () => {
+  const t = useTranslations('projects');
+  const en = useRouter().locale === 'en';
+
   return (
-    <Meta title={'Home'} description={'Design projects'}>
-      <div className={styles.projects}>
-        <Heading title={'Projects'} />
-        <Description>
-          Имею опыт работы как с Frontend, так и c Backend разработкой. Стек
-          используемых технологий представлен современными средствами
-          разработки. Имею опыт работы с контейнеризацией приложений с помощью
-          Docker, Nginx.
-        </Description>
-        <MarqueeEl items={marqueeData} />
+    <Meta title={t('title')} description={t('intro')}>
+      <div className={styles.page}>
+        <header className={styles.hero}>
+          <p className={styles.eyebrow}>{en ? 'Selected & full archive' : 'Портфолио'}</p>
+          <h1>{t('title')}<span>.</span></h1>
+          <p className={styles.lead}>{t('intro')}</p>
+        </header>
+
+        <div className={styles.marqueeWrap}>
+          <MarqueeEl items={marqueeData} />
+        </div>
+
         <Cards />
       </div>
     </Meta>

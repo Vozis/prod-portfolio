@@ -16,18 +16,13 @@ const MenuItem: FC<{ item: IMenuItem; clickHandler: () => void }> = ({
     <li>
       <Link
         href={link}
+        aria-current={link === asPath ? 'page' : undefined}
         className={cn(styles.menuItem, {
-          ['border-b border-black']: link === asPath,
+          'border-current border-b':
+            link === asPath || asPath.startsWith(link + '/'),
         })}
         onClick={clickHandler}
       >
-        {/*<MaterialIcon*/}
-        {/*  name={icon}*/}
-        {/*  className={cn({*/}
-        {/*    hidden: !isMobile,*/}
-        {/*    'text-5xl': isMobile,*/}
-        {/*  })}*/}
-        {/*/>*/}
         <span>{title}</span>
       </Link>
     </li>

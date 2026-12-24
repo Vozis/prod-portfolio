@@ -1,0 +1,24 @@
+.first,
+.second {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 90 / 114;
+  border-radius: 12px;
+}
+
+.first img,
+.second img {
+  position: absolute;
+  max-width: none;
+  width: calc(1200 / 90 * 100%);
+  height: auto;
+  top: calc(-176 / 114 * 100%);
+}
+
+.first img {
+  left: calc(-387 / 90 * 100%);
+}
+.second img {
+  left: calc(-797 / 90 * 100%);
+}
