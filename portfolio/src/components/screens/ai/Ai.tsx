@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FC } from 'react';
 
+import ArrowIcon from '@/components/ui/ArrowIcon';
 import Meta from '@/utils/meta/Meta';
 
 import styles from './Ai.module.scss';
@@ -134,7 +135,7 @@ const Ai: FC = () => {
                 <div className={styles.caseTop}>
                   <span className={styles.caseKind}>{item.kind}</span>
                   <span className={styles.arrow} aria-hidden="true">
-                    ↗
+                    <ArrowIcon />
                   </span>
                 </div>
                 <h3>{item.title}</h3>
@@ -171,7 +172,7 @@ const Ai: FC = () => {
                     <span>{tool.company}</span>
                   </span>
                   <span className={styles.arrow} aria-hidden="true">
-                    ↗
+                    <ArrowIcon />
                   </span>
                 </a>
               </li>
@@ -191,7 +192,7 @@ const Ai: FC = () => {
           <Link href="/contacts" className={styles.closingAction}>
             <span>{en ? 'Get in touch' : 'Связаться'}</span>
             <span className={styles.actionIcon} aria-hidden="true">
-              →
+              <ArrowIcon direction="right" />
             </span>
           </Link>
         </section>

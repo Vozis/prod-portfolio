@@ -3,6 +3,7 @@ import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { FC } from 'react';
 
+import ArrowIcon from '@/components/ui/ArrowIcon';
 import { IProjectItem } from '@/shared/types/projects.interface';
 
 import styles from './Slider.module.scss';
@@ -16,7 +17,7 @@ const SliderItem: FC<{ slide: IProjectItem }> = ({ slide }) => {
     >
       <div className={styles.slideTop}>
         <span>{t('featured')}</span>
-        <span aria-hidden="true">↗</span>
+        <span aria-hidden="true"><ArrowIcon /></span>
       </div>
       <div className={styles.typeArt} aria-hidden="true">
         {slide.title}
@@ -25,7 +26,7 @@ const SliderItem: FC<{ slide: IProjectItem }> = ({ slide }) => {
         <p>{slide.category}</p>
         <h2>{slide.title}</h2>
         <div>{parse(slide.shortDescription)}</div>
-        <span className={styles.more}>{t('details')} ↗</span>
+        <span className={styles.more}>{t('details')} <ArrowIcon /></span>
       </div>
     </Link>
   );

@@ -1,5 +1,3 @@
-import { FaArrowDown } from '@react-icons/all-files/fa/FaArrowDown';
-import { FaArrowUp } from '@react-icons/all-files/fa/FaArrowUp';
 import { useTranslations } from 'next-intl';
 import React, { FC, useRef, useState } from 'react';
 import 'swiper/css';
@@ -7,6 +5,7 @@ import { Virtual } from 'swiper/modules';
 import { Swiper, SwiperRef, SwiperSlide } from 'swiper/react';
 import { useMediaQuery } from 'usehooks-ts';
 
+import ArrowIcon from '@/components/ui/ArrowIcon';
 import SliderItem from '@/ui/slider/SliderItem';
 
 import { IProjectItem } from '@/shared/types/projects.interface';
@@ -57,7 +56,7 @@ const Slider: FC<{ items: IProjectItem[] }> = ({ items }) => {
           disabled={active === 0}
           onClick={() => ref.current?.swiper.slidePrev()}
         >
-          <FaArrowUp />
+          <ArrowIcon direction="up" />
         </button>
         <button
           type="button"
@@ -65,7 +64,7 @@ const Slider: FC<{ items: IProjectItem[] }> = ({ items }) => {
           disabled={active === items.length - 1}
           onClick={() => ref.current?.swiper.slideNext()}
         >
-          <FaArrowDown />
+          <ArrowIcon direction="down" />
         </button>
       </div>
     </div>

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FC } from 'react';
 
+import ArrowIcon from '@/components/ui/ArrowIcon';
 import Meta from '@/utils/meta/Meta';
 
 import styles from './About.module.scss';
@@ -111,7 +112,7 @@ const About: FC = () => {
               <Link href="/projects" className={styles.primaryAction}>
                 <span>{en ? 'Explore projects' : 'Смотреть проекты'}</span>
                 <span className={styles.actionIcon} aria-hidden="true">
-                  →
+                  <ArrowIcon direction="right" />
                 </span>
               </Link>
               <Link href="/contacts" className={styles.secondaryAction}>
@@ -195,10 +196,10 @@ const About: FC = () => {
           </div>
           <div className={styles.closingLinks}>
             <Link href="/projects">
-              {en ? 'All projects' : 'Все проекты'} <span aria-hidden="true">→</span>
+              {en ? 'All projects' : 'Все проекты'} <span aria-hidden="true"><ArrowIcon direction="right" /></span>
             </Link>
             <Link href="/contacts">
-              {en ? 'Contacts' : 'Контакты'} <span aria-hidden="true">→</span>
+              {en ? 'Contacts' : 'Контакты'} <span aria-hidden="true"><ArrowIcon direction="right" /></span>
             </Link>
           </div>
         </section>

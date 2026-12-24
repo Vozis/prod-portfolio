@@ -6,6 +6,7 @@ import { FaWhatsapp } from '@react-icons/all-files/fa/FaWhatsapp';
 import { useRouter } from 'next/router';
 import { FC, useState } from 'react';
 
+import ArrowIcon from '@/components/ui/ArrowIcon';
 import Meta from '@/utils/meta/Meta';
 
 import styles from './Contacts.module.scss';
@@ -115,7 +116,7 @@ const Contacts: FC = () => {
               >
                 <span>{en ? 'Message on Telegram' : 'Написать в Telegram'}</span>
                 <span className={styles.actionIcon} aria-hidden="true">
-                  ↗
+                  <ArrowIcon />
                 </span>
               </a>
 
@@ -159,7 +160,7 @@ const Contacts: FC = () => {
                     <span className={styles.channelValue}>{channel.value}</span>
                   </span>
                   <span className={styles.arrow} aria-hidden="true">
-                    ↗
+                    <ArrowIcon />
                   </span>
                 </a>
               </li>

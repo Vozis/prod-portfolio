@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 
+import ArrowIcon from '@/components/ui/ArrowIcon';
 import ProjectVisual, {
   ProjectGallery,
 } from '@/components/screens/project/ProjectVisual';
@@ -50,7 +51,7 @@ const ProjectPage: NextPage<ProjectPageProps> = ({
     >
       <article className={styles.project}>
         <Link className={styles.back} href="/projects">
-          ← {t('back')}
+          <ArrowIcon direction="left" /> {t('back')}
         </Link>
         <header className={styles.header}>
           <p className={styles.kicker}>{project.category}</p>
@@ -187,7 +188,7 @@ const ProjectPage: NextPage<ProjectPageProps> = ({
         <Link href={`/projects/${nextProject.slug}`} className={styles.next}>
           <span>{t('next')}</span>
           <strong>
-            {nextProject.title} <span aria-hidden="true">→</span>
+            {nextProject.title} <span aria-hidden="true"><ArrowIcon direction="right" /></span>
           </strong>
         </Link>
       </article>

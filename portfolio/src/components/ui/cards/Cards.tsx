@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FC, useMemo, useState } from 'react';
 
+import ArrowIcon from '@/components/ui/ArrowIcon';
 import GameCovers from '@/components/screens/project/GameCovers';
 
 import { IProjectItem } from '@/shared/types/projects.interface';
@@ -198,7 +199,7 @@ const Cards: FC = () => {
             <span className={styles.more}>
               <span>{t('more')}</span>
               <span className={styles.arrow} aria-hidden="true">
-                →
+                <ArrowIcon direction="right" />
               </span>
             </span>
           </div>
