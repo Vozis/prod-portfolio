@@ -6,7 +6,7 @@ export const slidesData: ISlider = {
       title: 'First work',
       description:
         'Exercitation cillum nisi id aliqua. Do ullamco excepteur commodo non velit labore eiusmod ut. Excepteur eu consequat.',
-      image: '/23.jpg',
+      image: '/23.webp',
       links: [
         {
           name: 'Github',
@@ -22,7 +22,7 @@ export const slidesData: ISlider = {
       title: 'Second work',
       description:
         'Exercitation cillum nisi id aliqua. Do ullamco excepteur commodo non velit labore eiusmod ut. Excepteur eu consequat.',
-      image: '/23.jpg',
+      image: '/23.webp',
       links: [
         {
           name: 'Github',
@@ -38,7 +38,7 @@ export const slidesData: ISlider = {
       title: 'Third work',
       description:
         'Exercitation cillum nisi id aliqua. Do ullamco excepteur commodo non velit labore eiusmod ut. Excepteur eu consequat.',
-      image: '/23.jpg',
+      image: '/23.webp',
       links: [
         {
           name: 'Github',
@@ -54,7 +54,7 @@ export const slidesData: ISlider = {
       title: 'Final work',
       description:
         'Exercitation cillum nisi id aliqua. Do ullamco excepteur commodo non velit labore eiusmod ut. Excepteur eu consequat.',
-      image: '/23.jpg',
+      image: '/23.webp',
       links: [
         {
           name: 'Github',

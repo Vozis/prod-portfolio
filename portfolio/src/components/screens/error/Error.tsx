@@ -1,28 +1,22 @@
-import Image from 'next/image';
-import { FC } from 'react';
+import { useTranslations } from 'next-intl';
+import Link from 'next/link';
 
-import errorImage from '@/assets/images/error.png';
+import Meta from '@/utils/meta/Meta';
 
 import styles from './Error.module.scss';
 
-const Error: FC = () => {
+export default function ErrorPage() {
+  const t = useTranslations('notFound');
   return (
-    <div className={styles.error}>
-      <div className={'text-center'}>
-        <Image
-          src={errorImage}
-          alt={'error'}
-          className={
-            'w-40 p-3 bg-cyan-500 bg-opacity-80 rounded-full shadow-2xl mx-auto'
-          }
-        />
-        <div className={'mt-10 flex flex-col gap-3'}>
-          <p>Упс, страница еще не доступна...</p>
-          <p>Кликните на логотип, чтобы вернуться на главную страницу </p>
-        </div>
+    <Meta title={t('title')}>
+      <div className={styles.error}>
+        <p>404</p>
+        <h1>
+          {t('title')}
+          <span>.</span>
+        </h1>
+        <Link href="/">← {t('home')}</Link>
       </div>
-    </div>
+    </Meta>
   );
-};
-
-export default Error;
+}

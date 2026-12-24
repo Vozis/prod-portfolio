@@ -6,28 +6,34 @@ import { IMarquee } from '@/ui/marquee/marquee.data';
 
 const MarqueeEl: FC<{ items: IMarquee[] }> = ({ items }) => {
   return (
-    <Marquee
-      autoFill
-      loop={0}
-      gradient
-      className={
-        'max-w-4xl max-lg:max-w-3xl max-md:max-w-xl max-sm:max-w-xs mx-auto flex items-center'
-      }
+    <div
+      className="w-full overflow-hidden"
+      style={{
+        maskImage: 'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
+        WebkitMaskImage: 'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
+      }}
     >
-      {items.length &&
-        items.map(item => (
-          <Image
-            key={item.url}
-            src={item.url}
-            alt={item.name}
-            width={50}
-            height={50}
-            style={{
-              margin: '0 30px',
-            }}
-          />
-        ))}
-    </Marquee>
+      <Marquee
+        autoFill
+        loop={0}
+        gradient={false}
+        className="w-full flex items-center py-2"
+      >
+        {items.length > 0 &&
+          items.map(item => (
+            <Image
+              key={item.url}
+              src={item.url}
+              alt={item.name}
+              width={44}
+              height={44}
+              style={{
+                margin: '0 28px',
+              }}
+            />
+          ))}
+      </Marquee>
+    </div>
   );
 };
 

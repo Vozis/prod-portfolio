@@ -19,7 +19,6 @@ const LinkButton: FC<ILinkButton> = ({
   children,
   ...rest
 }) => {
-  // const isMobile = useMediaQuery('(max-width:425px)');
 
   const getIcon = (icon?: string) => {
     switch (icon) {
@@ -47,9 +46,6 @@ const LinkButton: FC<ILinkButton> = ({
       )}
     >
       {getIcon(link.icon)}
-      {/*{link.icon ? <Icon iconFamily={'fa'} icon={link.icon} /> : <FaLink />}*/}
-      {/*<MaterialIcon name={link.icon || 'FaLink'} />*/}
-      {/*{!isMobile && }*/}
       <span>{link.name}</span>
       {children}
     </Link>

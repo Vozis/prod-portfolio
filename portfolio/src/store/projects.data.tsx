@@ -1,293 +1,77 @@
 import { IProjectItem } from '@/shared/types/projects.interface';
 
 export const projectsData: IProjectItem[] = [
+  { id: 113, slug: 'aipie', title: 'AIpie', category: 'AI-платформа · Go · NestJS · React', imageUrl: '', shortDescription: '<p>Платформа AI-ассистентов для общения с клиентами и автоматизации процессов.</p>', description: '<p>AIpie объединяет AI-ассистентов, коммуникации и автоматизацию бизнес-процессов.</p>', links: [] },
+  { id: 114, slug: 'aipie-beauty', title: 'AIpie Beauty', category: 'Beauty · AI · React · TypeScript', imageUrl: '', shortDescription: '<p>AI-ассистент для коммуникации с клиентами и записи в сфере красоты.</p>', description: '<p>AIpie Beauty помогает автоматизировать общение с клиентами и процессы записи.</p>', links: [] },
+
   {
-    id: 1,
-    title: 'В Спорте',
-    category:
-      'Full-stack | SCRUM-разработка | React, NestJS, PrismaORM, NxDev, SocketIO, Redux Toolkit, Axios, Nodemailer, React-hook-form, TypeScript',
-    shortDescription: `
-    <p>
-    Сервис, целью которого является помощь в поиске единомышленников для занятия спортом любых видов, улучшение 
-    социальной активности, поиска друзей и знакомых.
-</p>
-    `,
-    description: `
-      <p>
-      Сервис, целью которого является помощь в поиске единомышленников для занятия спортом любых видов, улучшение 
-      социальной активности, поиска друзей и знакомых. В основе сервиса заложена возможность создания собственных событий 
-      по заданным вами параметрам или принятие участия в событиях других пользователей.
-    
-      </p>
-      <Image src='/images/projects/sport/sport-main.jpg'/>
-      <p>
-      Для создания более уникального и узконаправленного опыта для отдельно взятого пользователя есть возможность указать 
-      свои интересы и пожелания с возможностью изменять их в любой момент времени с целью обеспечить целенаправленную работу сервиса.
-      </p>
-      <Image src='/images/projects/sport/sport-profile.jpg'/>
-      <p>
-      Для улучшения социальной активности добавлена возможность общения с 
-      другими участниками в реальном времени.
-      </p>
-      <Image src='/images/projects/sport/sport-event.jpg'/>
-      <p>
-      Реализована система получения в реальном времени и классификации по
-      категориям уведомлений. 
-      </p>
-      <Image src='/images/projects/sport/sport-notifications.jpg'/>
-      <p>
-      Работа приложения адаптирована под различные разрешения экрана для наибольшей 
-      доступности.
-      </p>
-      <div>
-      <Image src='/images/projects/sport/sport-main-mobile.jpg'/>
-      <Image src='/images/projects/sport/sport-profile-mobile.jpg'/>
-      </div>
-      <p>
-        Backend часть выполнена на фреймворке Nest JS c созданием базы данных 
-        в PostgreSQL. Разработана таблица с организацией связи между сущностями. 
-      </p>
-      <Image src='/images/projects/sport/sport-main-loading.jpg'/>
-      <Image src='/images/projects/sport/sport-profile-load-mobile.jpg'/>
-      <Image src='/images/projects/sport/sport-table-2.jpg'/>
-     `,
-    imageUrl: '/images/projects/sport/sport-main.jpg',
-    links: [
-      {
-        url: 'https://github.com/Vozis/gb-final-project',
-        name: 'Github',
-        icon: 'FaGithubAlt',
-      },
-      {
-        url: 'http://final-project.ilyasizov.webtm.ru',
-        name: 'Deploy',
-        icon: 'FaSafari',
-      },
-    ],
+    id: 101, slug: 'recompro', title: 'Recompro', category: 'Бизнес-платформа · React · TypeScript · Express · MySQL', imageUrl: '',
+    shortDescription: '<p>Платформа для работы компаний, документов, задач и объектов недвижимости.</p>',
+    description: '<p>Recompro - многомодульная платформа для работы компаний с недвижимостью, документами, задачами и финансовыми операциями.</p><p>Я внёс значительный вклад в разработку основных частей системы и полностью отвечаю за DevOps и сопровождение инфраструктуры проекта.</p><p>Платформа объединяет управление объектами и помещениями, арендаторами, приборами учёта и показаниями; работу с компаниями, сотрудниками, доверенностями и финансовыми операциями; задачи, подзадачи и сообщения. Для документооборота используются шаблоны, автоматическое заполнение данными и генерация документов.</p><p>В системе также реализована работа с почтовыми ящиками, письмами, вложениями и контактами. Для проекта с нуля создан собственный почтовый сервер с API, Postfix и Dovecot, резервным копированием и восстановлением.</p>',
+    links: [{ url: 'https://recompro.online/', name: 'Открыть сайт', icon: 'FaSafari' }],
   },
   {
-    id: 2,
-    title: 'Online-cinema',
-    category: 'Full-stack',
-    shortDescription: `
-    <p>
-      Сервис для поиска и просмотра любимых фильмов и сериалов. FullStack 
-      разработка с реализацией всех функций для полноценного 
-      использования как пользователя, так и администратора.
-</p>
-    `,
-    description: `
-      <p>
-      Сервис представляет собой портал для просмотра фильмов и сериалов online.
-       
-      Интерфейс разделен на 3 раздела: меню, основной контент и sidebar для 
-      подручной пользователю информации.
-      </p>
-      <Image src='/images/projects/cinema/cinema-fresh.jpg'/>
-      <p>
-      При разработке была учтена работа с сервисом в режиме Администрирования.
-      В данном разделе содержится статистика сервиса и функционал по добавлению 
-      нового контента и редактированию существующего. 
-      </p>
-      <Image src='/images/projects/cinema/cinema-admin.jpg'/>
-      <Image src='/images/projects/cinema/cinema-update-form.jpg'/>
-      <p>
-      Реализован функционал WYSIWYG редактора.
-      </p>
-      <Image src='/images/projects/cinema/cinema-wysiwyg.jpg'/>
-      <p>
-      Разработаны версии для различных устройств с адаптацией интерфейса для 
-      всех разрешений.
-      </p>
-      <Image src='/images/projects/cinema/cinema-discovery-mobile.jpg'/>
-      <p>
-        Backend часть выполнена на фреймворке Nest JS c созданием базы данных 
-        в PostgreSQL. Разработана таблица с организацией связи между сущностями. 
-      </p>
-      <Image src='/images/projects/cinema/cinema-table.jpg'/>
-     `,
-    imageUrl: '/images/projects/cinema/cinema.jpg',
-    links: [
-      {
-        url: 'https://github.com/Vozis/portfolio-cinema',
-        name: 'Github',
-        icon: 'FaGithubAlt',
-      },
-      {
-        url: 'http://cinema.ilyasizov.webtm.ru',
-        name: 'Deploy',
-        icon: 'FaSafari',
-      },
-    ],
+    id: 102, slug: 'igaming', title: 'iGaming', category: 'iGaming · Next.js · React · NestJS · TypeScript', imageUrl: '',
+    shortDescription: '<p>Игровая платформа с административной панелью, платёжными интеграциями и собственными играми.</p>',
+    description: '<p>iGaming-платформа с клиентским приложением, административной панелью и набором серверных сервисов.</p><p>Я внёс большой вклад в основные части платформы: интеграции внешних провайдеров, подключение платёжных систем, работу с CRM Fast Track и Telegram-ботами, развитие серверных сервисов и устранение технического долга.</p><p>В проекте реализованы обработка игровых и платёжных транзакций, обмен событиями, фоновые задачи и аналитика. Отдельные сервисы поддерживают собственные игры. В инфраструктуре используются очереди, NATS и ClickHouse.</p><p>Сайт проекта: vega.bet</p>',
+    links: [],
   },
   {
-    id: 3,
-    title: 'Личное портфолио',
-    category: 'Full-stack | NextJS, Framer-motion, Tailwind, SASS, Typescript',
-    shortDescription: `
-    <p>
-      Реализация моего портфолио для всемирного доступа.
-    </p>
-    `,
-    description: `
-      <p>
-      Реализация моего портфолио для всемирного доступа. Здесь вы найдете информацию о моих проектах, опыте работе и обо
-      мне.
-      </p>
-      <Image src='/images/projects/portfolio/portfolio-main.jpg'/>
-      <Image src='/images/projects/portfolio/portfolio-design.jpg'/>
-      <p>
-      Реализованы несколько страниц, разделенных по тематике.
-      </p>
-      <Image src='/images/projects/portfolio/portfolio-projects.jpg'/>
-      <Image src='/images/projects/portfolio/portfolio-about.jpg'/>
-      `,
-    imageUrl: '/images/projects/portfolio/portfolio-main.jpg',
-    links: [
-      {
-        url: 'https://github.com/Vozis/prod-portfolio',
-        name: 'Github',
-        icon: 'FaGithubAlt',
-      },
-      {
-        url: 'https://github.com/',
-        name: 'Deploy',
-        icon: 'FaSafari',
-      },
-    ],
+    id: 103, slug: 'mhs-one', title: 'MHS One', category: 'Модульная платформа · Go · React · TypeScript', imageUrl: '',
+    shortDescription: '<p>Рабочее пространство для бизнес-процессов и совместной работы команды.</p>',
+    description: '<p>Модульная платформа с единым ядром и интерфейсом рабочего пространства. В кодовой базе представлены модули согласований, задач, документов, календаря, уведомлений и других направлений. Архитектура строится вокруг контрактов и событий.</p>',
+    links: [{ url: 'https://one.themhs.ru/login', name: 'Открыть сайт', icon: 'FaSafari' }],
   },
   {
-    id: 4,
-    title: 'Telegram Bot помощник',
-    category: 'Full-stack | NextJS, Prisma, Postgres, React-hook-form',
-    shortDescription: `
-    <p>
-      Бот - помощник для работы в группах учеников. Позволяет работать с ним как ученикам, так и преподавателям и 
-      администраторам групп. Корневой функционал заключен в создании автоматизации по отправке уведомлений о предстоящих
-      уроках в соответствии с действующим расписанием.
-    </p>
-    `,
-    description: `
-      <p>
-      
-      Бот - помощник для работы в группах учеников. Позволяет работать с ним как ученикам, так и преподавателям и 
-      администраторам групп. Корневой функционал заключен в создании автоматизации по отправке уведомлений о предстоящих
-      уроках в соответствии с действующим расписанием.
-      </p>
-      <Image src='/images/projects/telegram-bot/bot-start-page.jpg'/>
-      <Image src='/images/projects/telegram-bot/bot-hello.jpg'/>
-      <p>
-      При создании бота по возможности использовались все доступные функции Telegram API.  
-      Созданы несколько поэтапных сцен для создания, изменения и удаления действующих уроков, изменения расписания учеников. 
-      </p>
-      <Image src='/images/projects/telegram-bot/bot-create-cron.jpg'/>
-      <Image src='/images/projects/telegram-bot/bot-create-cron2.jpg'/>
-      <Image src='/images/projects/telegram-bot/bot-create-cron3.jpg'/>
-      <p>
-      Предоставление расписания также отличается для участников с разным статусом: так администратор в праве просматривать расписание 
-      любых групп, тогда как участник ограничен своей группой.
-      </p>
-      <Image src='/images/projects/telegram-bot/bot-show-schedule.jpg'/>
-      <p>
-      С ростом функционала появилась необходимость добавления ежедневных задачек для студентов, как в виде текстовых закрепленных
-      сообщений, так и в виде опросов с сохранением результатов тестирования. Здесь понадобился простой и понятный преподавателю 
-      способ получения информации посредством Google таблиц.  
-      </p>
-      <Image src='/images/projects/telegram-bot/bot-google-table.jpg'/>
-      <Image src='/images/projects/telegram-bot/bot-table.jpg'/>
-      `,
-    imageUrl: '/images/projects/telegram-bot/bot-start-page.jpg',
-    links: [
-      {
-        url: 'https://github.com/Vozis/telegram-bot',
-        name: 'Github',
-        icon: 'FaGithubAlt',
-      },
-      {
-        url: 'https://t.me/YamaSchoolBot',
-        name: 'Telegram',
-        icon: 'FaTelegram',
-      },
-    ],
+    id: 104, slug: 'the-mhs', title: 'THE MHS', category: 'Корпоративный сайт', imageUrl: '',
+    shortDescription: '<p>Сайт компании THE MHS и её продуктов.</p>',
+    description: '<p>Корпоративный сайт THE MHS: представление компании, направлений работы и проектов.</p>',
+    links: [{ url: 'https://themhs.ru/', name: 'Открыть сайт', icon: 'FaSafari' }],
   },
   {
-    id: 5,
-    title: 'Wedding',
-    category:
-      'Frontend | NestJS, NextJS, React-query, Redux Toolkit, Axios, React-select, Tailwind, SCSS, TypeScript',
-    shortDescription: `
-    <p>
-      Сайт-приглашение для будущего торжества с формой отправки данных гостями.
-    </p>
-    `,
-    description: `<p>
-        Сайт-приглашение для будущего торжества. Реализован полностью при помощи функционала NextJS, включая серверную часть
-      приложения. Frontend-часть реализована в виде одностраничного лендинга с закрепленным меню, для перемещения между 
-      разделами. Backend-часть реализована с использованием Postgres для сбора данных гостей (для подтверждения участия и 
-      информации о вкусовых предпочтениях, форма реализована с применением библиотеки React-hook-form. Сделана
-      легкая анимация с применением библиотеки Framer-motion. Кроме того, сделан кастомный плеер для тематического музыкального 
-      сопровождения присутствия на сайте.
-      </p>
-      <Image src='/images/projects/wedding/wedding-main.jpg'/>
-      <Image src='/images/projects/wedding/wedding-invite.jpg'/>
-      <Image src='/images/projects/wedding/wedding-location.jpg'/>
-      <Image src='/images/projects/wedding/wedding-form.jpg'/>
-      <p>
-      Разработаны версии для различных устройств с адаптацией интерфейса для 
-      всех разрешений.
-      </p>
-      <Image src='/images/projects/wedding/wedding-main-mobile.jpg'/>
-      <Image src='/images/projects/wedding/wedding-schedule-mobile.jpg'/>
-      <Image src='/images/projects/wedding/wedding-menu-mobile.jpg'/>
-      `,
-    imageUrl: '/images/projects/wedding/wedding-main.jpg',
-    links: [
-      {
-        url: 'https://github.com/Vozis/project-wedding',
-        name: 'Github',
-        icon: 'FaGithubAlt',
-      },
-      {
-        url: 'https://project-wedding-gules.vercel.app/',
-        name: 'Deploy',
-        icon: 'FaSafari',
-      },
-    ],
+    id: 105, slug: 'mhs-erp', title: 'MHS ERP', category: 'Управление проектами · Строительство', imageUrl: '',
+    shortDescription: '<p>Интерфейс системы управления строительными проектами и процессами.</p>',
+    description: '<p>Система для работы со строительными проектами и управления процессами компании.</p>',
+    links: [{ url: 'https://tracker.themhs.ru/', name: 'Открыть сайт', icon: 'FaSafari' }],
   },
   {
-    id: 6,
-    title: 'Amazon',
-    category:
-      'Full-stack | NestJS, NextJS, React-query, Redux Toolkit, Axios, React-select, Tailwind, SCSS, TypeScript',
-    shortDescription: `
-    <p>
-      Реализация копии интернет-магазина Amazon. FullStack-разработка.
-    </p>
-    `,
-    description: `<p>
-        В проекте реализован основной функционал интернет-магазина в
-        тренировочном формате, включая реализации поиска, сортировки и корзины 
-        с добавлением и оплатой товара. 
-      </p>
-      <Image src='/images/projects/amazon/amazon.jpg'/>
-      <p>
-        Backend часть выполнена на фреймворке Nest JS c созданием базы данных 
-        в PostgreSQL. Разработана таблица с организацией связи между сущностями. 
-      </p>
-      <Image src='/images/projects/amazon/amazon-table.jpg'/>
-      `,
-    imageUrl: '/images/projects/amazon/amazon.jpg',
-    links: [
-      {
-        url: 'https://github.com/Vozis/gb-final-project',
-        name: 'Github',
-        icon: 'FaGithubAlt',
-      },
-      {
-        url: 'https://github.com/',
-        name: 'Deploy',
-        icon: 'FaSafari',
-      },
-    ],
+    id: 106, slug: 'parts', title: 'Parts', category: 'B2B · Маркетплейс · Go · React', imageUrl: '',
+    shortDescription: '<p>B2B-платформа для работы покупателей и поставщиков автозапчастей.</p>',
+    description: '<p>Маркетплейс автозапчастей с отдельными клиентской и серверной частями. В проекте также находятся Telegram-боты для работы с VIN-запросами.</p>',
+    links: [{ url: 'https://parts.themhs.ru/splash', name: 'Открыть сайт', icon: 'FaSafari' }],
+  },
+  {
+    id: 107, slug: 'mhs-chat-summary-bot', title: 'MHS Chat Summary Bot', category: 'Telegram · Go · AI', imageUrl: '',
+    shortDescription: '<p>Бот для сводок по обсуждениям в корпоративных чатах.</p>',
+    description: '<p>Telegram-бот сохраняет сообщения подключённых чатов и формирует тематические сводки с помощью языковой модели - по команде или расписанию, со ссылками на исходные сообщения.</p>', links: [],
+  },
+  {
+    id: 108, slug: 'mhs-lead-bot', title: 'MHS Lead Bot', category: 'Telegram · Python · Автоматизация', imageUrl: '',
+    shortDescription: '<p>Бот для обработки заявок и квалификации обращений.</p>',
+    description: '<p>Telegram-бот проводит пользователя через опрос, собирает контакт и удобное время для связи, передаёт данные администратору и помогает отслеживать этапы воронки.</p>', links: [],
+  },
+  {
+    id: 109, slug: 'telegram-school-bot', title: 'Telegram-бот для учебных групп', category: 'Telegram · Автоматизация · Google Sheets', imageUrl: '',
+    shortDescription: '<p>Расписание занятий, уведомления и задания для учеников и преподавателей.</p>',
+    description: '<p>Бот помогает управлять расписанием групп, отправляет напоминания о занятиях и поддерживает задания и опросы с сохранением результатов в Google Sheets.</p>',
+    links: [{ url: 'https://github.com/Vozis/telegram-bot', name: 'GitHub', icon: 'FaGithubAlt' }],
+  },
+  {
+    id: 110, slug: 'v-sporte', title: 'В спорте', category: 'Full-stack · React · NestJS · PostgreSQL', imageUrl: '',
+    shortDescription: '<p>Сервис для поиска единомышленников и спортивных событий.</p>',
+    description: '<p>Пользователи могут создавать спортивные события, присоединяться к другим участникам, общаться и получать уведомления в реальном времени.</p>',
+    links: [{ url: 'https://github.com/Vozis/gb-final-project', name: 'GitHub', icon: 'FaGithubAlt' }],
+  },
+  {
+    id: 111, slug: 'online-cinema', title: 'Online-cinema', category: 'Full-stack · NestJS · PostgreSQL', imageUrl: '',
+    shortDescription: '<p>Учебный проект онлайн-кинотеатра.</p>',
+    description: '<p>Каталог фильмов и сериалов с административной частью для работы с контентом и статистикой.</p>',
+    links: [{ url: 'https://github.com/Vozis/portfolio-cinema', name: 'GitHub', icon: 'FaGithubAlt' }],
+  },
+  {
+    id: 112, slug: 'wedding', title: 'Wedding', category: 'Full-stack · Next.js · PostgreSQL', imageUrl: '',
+    shortDescription: '<p>Сайт-приглашение с формой для гостей.</p>',
+    description: '<p>Адаптивный сайт торжества с расписанием, формой подтверждения участия и музыкальным плеером.</p>',
+    links: [{ url: 'https://github.com/Vozis/project-wedding', name: 'GitHub', icon: 'FaGithubAlt' }],
   },
 ];

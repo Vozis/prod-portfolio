@@ -1,59 +1,27 @@
 .navigation {
-  @apply bg-white bg-opacity-60 backdrop-blur-md fixed top-0 left-0 right-0 min-h-[70px] z-6;
-
+  @apply fixed left-0 right-0 top-0 z-6 min-h-[70px] bg-white bg-opacity-60 backdrop-blur-md;
 }
 
 .menuContainer {
-  @apply flex gap-4 justify-between items-center max-w-[1200px] mx-auto z-10;
-  @apply px-layout max-md:px-5 max-sm:px-4 py-5 max-lg:py-3 transition-all duration-300 ease-in-out;
+  @apply z-10 mx-auto flex max-w-[1200px] items-center justify-between gap-4;
+  @apply px-layout py-5 transition-all duration-300 ease-in-out max-lg:py-3 max-md:px-5 max-sm:px-4;
 
-  @media screen and (max-width: 650px) {
+  @media screen and (max-width: 900px) {
     background-color: white;
     position: fixed;
     top: 0;
     bottom: 0;
     right: -100%;
-    height: 100vh;
-    width: 250px;
+    height: 100dvh;
+    width: min(100%, 300px);
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
+    justify-content: safe center;
     align-items: center;
-    gap: 50px;
+    gap: clamp(20px, 6dvh, 48px);
     overflow-y: auto;
-    padding: 30px;
+    padding: 76px 20px 24px;
     visibility: hidden;
-
-  }
-}
-
-.menuContainerLeftRight {
-  display: grid;
-  grid-template-columns: 1fr 4fr 1fr;
-  align-items: center;
-  margin: 0 auto;
-  max-width: 1200px;
-  z-index: 7;
-  @apply px-layout max-md:px-5 max-sm:px-4 py-5 max-lg:py-3 transition-all duration-300 ease-in-out;
-
-
-  @media screen and (max-width: 650px) {
-    background-color: white;
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    right: -100%;
-    height: 100vh;
-    width: 250px;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 50px;
-    overflow-y: auto;
-    padding: 30px;
-    visibility: hidden;
-
   }
 }
 
@@ -62,32 +30,30 @@
   visibility: visible;
 }
 
-
 .menu {
-  @apply flex justify-between gap-5 max-w-full;
+  @apply flex max-w-full justify-between gap-5;
 
-  @media (max-width: 425px) {
-    @apply flex-col justify-center gap-10 items-center;
+  @media (max-width: 900px) {
+    @apply shrink-0 flex-col items-center justify-center gap-6;
   }
 }
 
 .menuItem {
-  @apply text-sm transition-colors duration-100 px-1;
+  @apply px-1 text-sm transition-colors duration-100;
 
   &:hover {
-    @apply text-red-900 border-red-900;
+    @apply border-red-900 text-red-900;
   }
 
-  @media (max-width:425px) {
+  @media (max-width: 900px) {
     @apply text-xl;
   }
 }
 
-
 .logo {
-  @apply text-2xl font-semibold text-red-900 text-center;
+  @apply text-center text-2xl font-semibold text-red-900;
 
-  @media (max-width: 650px) {
+  @media (max-width: 900px) {
     order: -1;
     @apply text-4xl;
   }
@@ -97,7 +63,7 @@
   @apply flex gap-6;
 
   > a {
-    @apply text-2xl
+    @apply text-2xl;
   }
 }
 
@@ -117,7 +83,111 @@
 }
 
 .coverShow {
-    left:0;
-    opacity: 0.4;
+  left: 0;
+  opacity: 0.4;
   display: block;
+}
+.preferences {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.preferences select {
+  max-width: 135px;
+  padding: 7px 22px 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+.navigation {
+  background-color: var(--header);
+}
+@media (max-width: 900px) {
+  .menuContainer {
+    background: var(--surface);
+  }
+}
+:global(.dark) .logo {
+  color: var(--accent);
+}
+:global(.dark) .menuItem {
+  color: var(--text);
+}
+:global(.dark) .menuItem:hover {
+  color: var(--accent);
+}
+.preferences {
+  gap: 10px;
+}
+.languageSwitch,
+.themeSwitch {
+  display: flex;
+  align-items: center;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.languageSwitch button,
+.themeSwitch button {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 7px;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+.themeSwitch button {
+  font-size: 0.85rem;
+}
+.languageSwitch button:hover,
+.themeSwitch button:hover {
+  color: var(--text);
+  transform: translateY(-1px);
+}
+.languageSwitch button[aria-pressed='true'],
+.themeSwitch button[aria-pressed='true'] {
+  color: var(--text);
+  background: var(--soft);
+}
+.languageSwitch button:focus-visible,
+.themeSwitch button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .languageSwitch button,
+  .themeSwitch button {
+    transition: none;
+  }
+  .languageSwitch button:hover,
+  .themeSwitch button:hover {
+    transform: none;
+  }
+}
+.mobileLogo {
+  position: absolute;
+  top: 15px;
+  left: 20px;
+  z-index: 10;
+  color: var(--accent);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.mobileMenuButton {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  z-index: 20;
+  color: var(--text);
 }

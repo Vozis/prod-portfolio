@@ -46,6 +46,11 @@ export const headerMenu: IMenu = {
       link: '/projects',
     },
     {
+      title: 'AI',
+      icon: 'FaCode',
+      link: '/ai',
+    },
+    {
       title: 'Обо мне',
       icon: 'FaInfo',
       link: '/about',

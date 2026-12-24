@@ -1,7 +1,6 @@
 import axios from 'axios';
-import process from 'process';
 
-export const API_URL = `${process.env.APP_SERVER_URL}/api`;
+export const API_URL = process.env.NEXT_PUBLIC_SERVER_URL || '/api';
 
 const getContentType = () => ({
   'Content-Type': 'application/json',
@@ -15,8 +14,9 @@ export const errorCatch = (error: any): string =>
     : error.message;
 
 export const axiosOptions = {
-  baseUrl: API_URL,
+  baseURL: API_URL,
   headers: getContentType(),
+  timeout: 10000,
 };
 
 export const AxiosClassic = axios.create({
@@ -24,6 +24,7 @@ export const AxiosClassic = axios.create({
   headers: {
     'Content-Type': 'application/json',
   },
+  timeout: 10000,
 });
 
 export const getDesignApi = (string: string) => `/design${string}`;

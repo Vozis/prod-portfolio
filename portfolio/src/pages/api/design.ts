@@ -1,30 +1,29 @@
-// Next.js API route support: https://nextjs.org/docs/api-routes/introduction
 import type { NextApiRequest, NextApiResponse } from 'next';
-
-import { IDesignItems } from '@/shared/types/design-item.types';
-
 import { designItems } from '@/store/design.data';
-
-import { paginate } from '@/utils/paginate';
 
 export default function handler(
   req: NextApiRequest,
-  res: NextApiResponse<IDesignItems>,
+  res: NextApiResponse
 ) {
-  const query = req.query;
-  const { page } = query;
-  const per_page = 6;
+  if (req.method === 'GET') {
+    const { page = '1' } = req.query;
+    const pageNum = parseInt(page as string);
+    const itemsPerPage = 6;
+    const startIndex = (pageNum - 1) * itemsPerPage;
+    const endIndex = startIndex + itemsPerPage;
 
-  let data = paginate(designItems);
+    const paginatedItems = designItems.slice(startIndex, endIndex);
+    const totalPages = Math.ceil(designItems.length / itemsPerPage);
 
-  if (page) {
-    data = paginate(designItems, +page, +per_page);
+    res.status(200).json({
+      items: paginatedItems,
+      previousPage: pageNum > 1 ? pageNum - 1 : null,
+      nextPage: pageNum < totalPages ? pageNum + 1 : null,
+      total: designItems.length,
+      totalPages,
+    });
+  } else {
+    res.setHeader('Allow', ['GET']);
+    res.status(405).end(`Method ${req.method} Not Allowed`);
   }
-
-  res.status(200).json(data);
-
-  // if (!count || count === 'all') {
-  // } else {
-  //   res.status(200).json(designItems.slice(0, +count));
-  // }
 }

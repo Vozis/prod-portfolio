@@ -1,60 +1,41 @@
 import parse from 'html-react-parser';
-import Image from 'next/image';
-import React, { FC } from 'react';
+import { useTranslations } from 'next-intl';
+import Link from 'next/link';
+import { FC } from 'react';
 
-import LinkButton from '@/ui/button/LinkButton';
-import Description from '@/ui/typography/Description';
-import { SubHeading } from '@/ui/typography/SubHeading';
+import GameCovers from '@/components/screens/project/GameCovers';
 
 import { IProjectItem } from '@/shared/types/projects.interface';
 
 import styles from './Slider.module.scss';
 
 const SliderItem: FC<{ slide: IProjectItem }> = ({ slide }) => {
+  const t = useTranslations('home');
   return (
-    <div className={styles.slideContent}>
-      <div>
-        <Image
-          src={slide.imageUrl}
-          alt={slide.title}
-          width={700}
-          height={300}
-          className={'mb-10 max-md:mb-6 shadow-xl rounded-xl'}
-        />
-        <div className={'flex flex-col gap-3 max-w-[300px] md:ml-10'}>
-          <SubHeading title={slide.title} />
-          <Description>{parse(slide.shortDescription)}</Description>
+    <Link
+      href={`/projects/${slide.slug}`}
+      className={`${styles.slideContent} ${slide.slug === 'igaming' ? styles.igaming : ''}`}
+    >
+      <div className={styles.slideTop}>
+        <span>{t('featured')}</span>
+        <span aria-hidden="true">↗</span>
+      </div>
+      {slide.slug === 'igaming' ? (
+        <div className={styles.art}>
+          <GameCovers />
         </div>
+      ) : (
+        <div className={styles.typeArt} aria-hidden="true">
+          {slide.title}
+        </div>
+      )}
+      <div className={styles.slideText}>
+        <p>{slide.category}</p>
+        <h2>{slide.title}</h2>
+        <div>{parse(slide.shortDescription)}</div>
+        <span className={styles.more}>{t('details')} ↗</span>
       </div>
-      <div className={'flex gap-10 md:ml-10 max-md: justify-start'}>
-        {slide?.links &&
-          slide.links.map((link, index) => (
-            <LinkButton key={index} title={link.name} link={link} />
-          ))}
-      </div>
-    </div>
+    </Link>
   );
 };
-
 export default SliderItem;
-
-// const SliderItem: FC<{ slide: ISlide } & React.ReactNode> = ({ slide }) => {
-//   return (
-//     <div className={styles.slide} ref={ref}>
-//       <div>
-//         <Image src={slide.image} alt={slide.title} width={500} height={300} />
-//         <div>
-//           <p>{slide.title}</p>
-//           <p>{slide.description}</p>
-//         </div>
-//       </div>
-//       <div>
-//         {slide?.links &&
-//           slide.links.map((link, index) => (
-//             <LinkButton key={index} title={link.name} url={link.url} />
-//           ))}
-//       </div>
-//     </div>
-//   );
-// };
-//

@@ -1,11 +1,12 @@
-import cn from 'clsx';
-import React, { FC, useEffect, useRef, useState } from 'react';
-import { Virtual } from 'swiper';
+import { FaArrowDown } from '@react-icons/all-files/fa/FaArrowDown';
+import { FaArrowUp } from '@react-icons/all-files/fa/FaArrowUp';
+import { useTranslations } from 'next-intl';
+import React, { FC, useRef, useState } from 'react';
 import 'swiper/css';
+import { Virtual } from 'swiper/modules';
 import { Swiper, SwiperRef, SwiperSlide } from 'swiper/react';
 import { useMediaQuery } from 'usehooks-ts';
 
-import ArrowButton from '@/ui/gallery/gallery-list/ArrowButton';
 import SliderItem from '@/ui/slider/SliderItem';
 
 import { IProjectItem } from '@/shared/types/projects.interface';
@@ -13,86 +14,61 @@ import { IProjectItem } from '@/shared/types/projects.interface';
 import styles from './Slider.module.scss';
 
 const Slider: FC<{ items: IProjectItem[] }> = ({ items }) => {
-  const isMobile = useMediaQuery('(max-width:768px)');
+  const t = useTranslations('home');
+  const isMobile = useMediaQuery('(max-width:900px)');
   const ref = useRef<SwiperRef>(null);
-
-  const [windowsHeight, setWindowsHeight] = useState(window.innerHeight);
-
-  useEffect(() => {
-    const handleWindowHeight = () => {
-      setWindowsHeight(window.innerHeight);
-    };
-
-    window.addEventListener('resize', handleWindowHeight);
-
-    return () => {
-      window.removeEventListener('resize', handleWindowHeight);
-    };
-  }, []);
-
+  const [active, setActive] = useState(1);
   return (
-    <>
+    <div className={styles.sliderShell}>
       <Swiper
         ref={ref}
-        className={cn(styles.slider)}
+        className={styles.slider}
         centeredSlides
-        // centeredSlidesBounds
         initialSlide={1}
+        autoHeight={isMobile}
         spaceBetween={isMobile ? 20 : 50}
-        slidesPerView={isMobile ? 1.3 : 1}
+        slidesPerView={1}
         direction={isMobile ? 'horizontal' : 'vertical'}
         modules={[Virtual]}
         virtual
+        onSlideChange={swiper => setActive(swiper.activeIndex)}
         style={{
-          height: !isMobile ? `calc(${windowsHeight}px - 250px)` : 'auto',
+          height: !isMobile
+            ? 'min(620px, max(500px, calc(100dvh - 200px)))'
+            : 'auto',
         }}
       >
-        {items.map(item => (
-          <SwiperSlide
-            key={item.id}
-            // className={cn({['mr-layout max-md:mr-5 max-sm:mr-4']: item.id === items.length})}
-            virtualIndex={item.id}
-          >
+        {items.map((item, index) => (
+          <SwiperSlide key={item.id} virtualIndex={index}>
             <SliderItem slide={item} />
           </SwiperSlide>
         ))}
-        {!isMobile && (
-          <div className={styles.navigation}>
-            <ArrowButton variant={'prev'} />
-            <ArrowButton variant={'next'} />
-          </div>
-        )}
       </Swiper>
-    </>
+      <div
+        className={`${styles.navigation} ${isMobile ? styles.mobileNavigation : items[active]?.slug === 'igaming' ? styles.onDark : ''}`}
+      >
+        <span className={styles.counter} aria-live="polite">
+          {String(active + 1).padStart(2, '0')} <span>/</span>{' '}
+          {String(items.length).padStart(2, '0')}
+        </span>
+        <button
+          type="button"
+          aria-label={t('previous')}
+          disabled={active === 0}
+          onClick={() => ref.current?.swiper.slidePrev()}
+        >
+          <FaArrowUp />
+        </button>
+        <button
+          type="button"
+          aria-label={t('next')}
+          disabled={active === items.length - 1}
+          onClick={() => ref.current?.swiper.slideNext()}
+        >
+          <FaArrowDown />
+        </button>
+      </div>
+    </div>
   );
 };
-
 export default Slider;
-
-// <CSSTransition
-//   in={slideIn}
-//   classNames={'slide-animation'}
-//   timeout={300}
-//   unmountOnExit
-//   nodeRef={nodeRef}
-// >
-//   <SliderItem slide={items[index]} ref={nodeRef} />
-// </CSSTransition>
-// <div className={'absolute bottom-1/3 right-0 flex flex-col gap-3'}>
-//   <ArrowButton
-//     variant={'left'}
-//     clickHandler={() => handleArrowClick('prev')}
-//   />
-//   <ArrowButton
-//     variant={'right'}
-//     clickHandler={() => handleArrowClick('next')}
-//   />
-// </div>
-// {slides.length ? (
-//   slides.map(slide => <SliderItem slide={slide} />)
-// ) : (
-//   <div> Ничего не найдено</div>
-// )}
-
-// const { handleArrowClick, isNext, isPrev, index, slideIn, nodeRef } =
-//   useSlider(items.length);

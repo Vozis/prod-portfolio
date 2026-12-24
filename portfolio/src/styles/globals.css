@@ -1,18 +1,14 @@
+@import './burger.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-@import "./burger.css";
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-/*@import './react-select.scss';*/
 
 * {
   box-sizing: border-box;
 }
 
-
-@layer base{
+@layer base {
   #__next {
     height: 100%;
   }
@@ -24,21 +20,18 @@
 
   html {
     height: 100vh;
-    width: 100vw;
+    width: 100%;
   }
 
   body {
     margin: 0;
     padding: 0;
     height: 100vh;
-    width: 100vw;
+    width: 100%;
     font-family: 'Inter', sans-serif;
     @apply bg-white text-black;
   }
-
 }
-
-
 
 .slide-animation-enter {
   opacity: 0;
@@ -48,7 +41,9 @@
 .slide-animation-enter-active {
   opacity: 1;
   transform: translateX(0);
-  transition: opacity 300ms, transform 300ms;
+  transition:
+    opacity 300ms,
+    transform 300ms;
 }
 
 .slide-animation-exit {
@@ -58,5 +53,35 @@
 .slide-animation-exit-active {
   opacity: 0;
   transform: translateY(-40px);
-  transition: opacity 300ms, transform 300ms;
+  transition:
+    opacity 300ms,
+    transform 300ms;
+}
+:root {
+  color-scheme: light;
+  --surface: #fff;
+  --text: #1c1519;
+  --muted: #6e5e66;
+  --line: #ded4d9;
+  --header: rgba(255, 255, 255, 0.88);
+  --soft: #f5edf0;
+  --accent: #9b2852;
+}
+html.dark {
+  color-scheme: dark;
+  --surface: #171417;
+  --text: #f5eef1;
+  --muted: #c7b6bf;
+  --line: #57434d;
+  --header: rgba(23, 20, 23, 0.92);
+  --soft: #2b2026;
+  --accent: #ee94b5;
+}
+body {
+  background: var(--surface);
+  color: var(--text);
+}
+::selection {
+  background: #b43161;
+  color: #fff;
 }

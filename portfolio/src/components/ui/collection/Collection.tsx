@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import React, { FC, Suspense } from 'react';
 
 import { useCollection } from '@/ui/collection/useCollection';
@@ -10,12 +11,14 @@ const DynamicCollectionItem = React.lazy(
 );
 
 const Collection: FC = () => {
+  const t = useTranslations('design');
   const {
     items,
     isLoading,
     fetchNextPage,
     hasNextPage,
-    isSuccess,
+    isError,
+    refetch,
     isFetchingNextPage,
   } = useCollection();
 
@@ -29,8 +32,8 @@ const Collection: FC = () => {
             <SkeletonLoader className={styles.skeletonCard} />
           </>
         ) : (
-          items?.pages.map(page => (
-            <React.Fragment key={page.data.nextPage}>
+          items?.pages.map((page, pageIndex) => (
+            <React.Fragment key={pageIndex}>
               {page.data.items.map(item => (
                 <Suspense
                   key={item.id}
@@ -41,21 +44,21 @@ const Collection: FC = () => {
               ))}
             </React.Fragment>
           ))
-          // items?.map(item => (
-          //   <Suspense key={item.id} fallback={<SkeletonLoader />}>
-          //     <LazyItem item={item} />
-          //   </Suspense>
-          // ))
         )}
       </div>
-      {hasNextPage && (
+      {isError && (
+        <button type="button" className={styles.more} onClick={() => refetch()}>
+          {t('retry')}
+        </button>
+      )}
+      {hasNextPage && !isError && (
         <>
           <button
             onClick={() => fetchNextPage()}
-            className={'inline-flex mx-auto px-4 py-2'}
+            className={styles.more}
             disabled={isFetchingNextPage}
           >
-            {isFetchingNextPage ? 'Идет загрузка...' : 'Показать больше'}
+            {isFetchingNextPage ? t('loading') : t('more')}
           </button>
         </>
       )}
