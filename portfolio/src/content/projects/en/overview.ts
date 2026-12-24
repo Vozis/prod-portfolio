@@ -2,7 +2,7 @@ import { IProjectItem } from '@/shared/types/projects.interface';
 const summaries: Record<string, [string, string, string?]> = {
   aipie: ['AI platform · Go · NestJS · React', 'An AI assistant platform for customer communication and workflow automation.'],
   'aipie-beauty': ['Beauty · AI · React · TypeScript', 'An AI assistant for customer communication and booking in the beauty industry.'],
-  recompro: ['Business platform · React · TypeScript · Express · MySQL', 'A platform for companies, documents, tasks and real estate.'],
+  recom: ['Business platform · React · TypeScript · Express · MySQL', 'A platform for companies, documents, tasks and real estate.'],
   igaming: ['iGaming · Next.js · React · NestJS · TypeScript', 'A gaming platform with an admin panel, payment integrations and original games.'],
   'mhs-one': ['Modular platform · Go · React · TypeScript', 'A workspace for business workflows and team collaboration.'],
   'the-mhs': ['Corporate website', 'The website of THE MHS and its products.'],

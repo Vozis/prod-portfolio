@@ -24,7 +24,7 @@ export const projectDetails: Record<string, ProjectDetails> = {
     { title: 'Сайт и интерфейс', paragraphs: ['Отдельный сайт на React, TypeScript и Vite знакомит с возможностями продукта, преимуществами и контактной формой.'] },
   ] },
 
-  recompro: {
+  recom: {
     role: 'Full-stack разработка и DevOps',
     technologies: ['TypeScript', 'React', 'Node.js', 'Express', 'MySQL', 'Knex', 'Socket.IO', 'Python', 'Flask', 'Docker', 'PM2', 'Postfix', 'Dovecot'],
     sections: [

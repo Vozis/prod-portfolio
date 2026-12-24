@@ -15,7 +15,7 @@ export const englishDetails: Record<string, Pick<ProjectDetails, 'role' | 'secti
     { title: 'Website and interface', paragraphs: ['A React, TypeScript and Vite website presents the product, its benefits and a contact form.'] },
   ] },
 
-  recompro: { role: 'Full-stack development and DevOps', sections: [
+  recom: { role: 'Full-stack development and DevOps', sections: [
     {title:'My contribution', paragraphs:['I made a substantial contribution to the platform’s core: frontend and backend development, business logic, data and integrations. I am fully responsible for DevOps, deployment and infrastructure operations.']},
     {title:'Properties and premises', paragraphs:['The platform brings together property and premises data, contents, users and related documents, with tools for managing spaces, tenants and property files.']},
     {title:'Utility meters', paragraphs:['A dedicated module manages meters, their connection to premises, readings and seals. This information supports business workflows and document preparation.']},

@@ -46,8 +46,8 @@ const About: FC = () => {
       period: en ? '2023 - present' : '2023 - н.в.',
       name: en ? 'Product & Full-stack Development' : 'Продуктовая full-stack разработка',
       role: en
-        ? 'iGaming, Recompro, MHS - platforms, microservices, integrations, DevOps'
-        : 'iGaming, Recompro, MHS - платформы, микросервисы, интеграции, DevOps',
+        ? 'iGaming, Recom, MHS - platforms, microservices, integrations, DevOps'
+        : 'iGaming, Recom, MHS - платформы, микросервисы, интеграции, DevOps',
     },
     {
       period: '2023',
