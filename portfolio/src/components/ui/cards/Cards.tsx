@@ -26,10 +26,10 @@ const BOT_SLUGS = new Set([
 const EARLIER_SLUGS = new Set(['v-sporte', 'online-cinema', 'wedding']);
 
 const BENTO_ORDER = [
+  'recom',
+  'mhs-one',
   'aipie',
   'aipie-beauty',
-  'recompro',
-  'mhs-one',
   'mhs-erp',
   'igaming',
   'parts',
@@ -44,7 +44,7 @@ const BENTO_ORDER = [
 
 const WIDE_SLUGS = new Set([
   'aipie',
-  'recompro',
+  'recom',
   'igaming',
   'parts',
   'mhs-chat-summary-bot',
@@ -55,7 +55,7 @@ const WIDE_SLUGS = new Set([
 const CARD_TONE: Record<string, CardTone> = {
   aipie: 'dark',
   'aipie-beauty': 'blush',
-  recompro: 'burgundy',
+  recom: 'burgundy',
   'mhs-one': 'soft',
   'mhs-erp': 'surface',
   igaming: 'dark',
@@ -70,7 +70,7 @@ const CARD_TONE: Record<string, CardTone> = {
 };
 
 const HIGHLIGHTS: Record<string, { ru: string[]; en: string[] }> = {
-  recompro: {
+  recom: {
     ru: ['Учёт объектов', 'Документооборот', 'Своя почта', 'DevOps'],
     en: ['Real estate', 'Documents', 'Own mail', 'DevOps'],
   },
@@ -92,11 +92,17 @@ const HIGHLIGHTS: Record<string, { ru: string[]; en: string[] }> = {
   },
 };
 
-const artwork: Record<string, string[]> = {
-  aipie: ['/images/projects/aipie-app/1-desktop.webp'],
-  'v-sporte': ['/images/projects/sport/sport-main.webp'],
-  'online-cinema': ['/images/projects/cinema/cinema.webp'],
-  wedding: ['/images/projects/wedding/wedding-main.webp'],
+const artwork: Record<string, string> = {
+  recom: '/images/projects/recom/recom-04.webp',
+  'mhs-one': '/images/projects/mhs-one/mhs-one-02.webp',
+  aipie: '/images/projects/aipie/home.webp',
+  'mhs-erp': '/images/projects/mhs-tracker/mhs-erp-02.webp',
+  parts: '/images/projects/mhs-parts/mhs-parts-01.webp',
+  'the-mhs': '/images/projects/mhs-site/the-mhs-01.webp',
+  'telegram-school-bot': '/images/projects/telegram-bot/schedule.webp',
+  'v-sporte': '/images/projects/sport/home.webp',
+  'online-cinema': '/images/projects/cinema/storefront.webp',
+  wedding: '/images/projects/wedding/hero.webp',
 };
 
 const Cards: FC = () => {
@@ -157,7 +163,7 @@ const Cards: FC = () => {
   const renderCard = (item: IProjectItem) => {
     const isWide = useBentoSpans && WIDE_SLUGS.has(item.slug);
     const tone = CARD_TONE[item.slug] ?? 'surface';
-    const images = artwork[item.slug] ?? [];
+    const image = artwork[item.slug];
     const isIgaming = item.slug === 'igaming';
     const highlights = HIGHLIGHTS[item.slug]
       ? en
@@ -168,35 +174,9 @@ const Cards: FC = () => {
     return (
       <article
         key={item.id}
-        className={`${styles.card} ${styles[`tone_${tone}`]} ${isWide ? styles.wide : ''} ${isIgaming ? styles.igaming : ''} ${images.length > 0 || isIgaming ? styles.hasImage : ''}`}
+        className={`${styles.card} ${styles[`tone_${tone}`]} ${isWide ? styles.wide : ''} ${isIgaming ? styles.igaming : ''} ${image || isIgaming ? styles.hasImage : ''}`}
       >
         <Link href={`/projects/${item.slug}`} className={styles.cardLink}>
-          {isIgaming && (
-            <div className={styles.imageContainer}>
-              <GameCovers />
-            </div>
-          )}
-          {images.length > 0 && (
-            <div
-              className={`${styles.imageContainer} ${images.length > 1 ? styles.dualImages : ''}`}
-            >
-              {images.map(src => (
-                <div key={src} className={styles.imageFrame}>
-                  <Image
-                    src={src}
-                    alt=""
-                    fill
-                    sizes={
-                      isWide
-                        ? '(max-width: 768px) 100vw, 280px'
-                        : '(max-width: 768px) 100vw, 200px'
-                    }
-                  />
-                </div>
-              ))}
-            </div>
-          )}
-
           <div className={styles.content}>
             <p className={styles.category}>{item.category}</p>
             <h2 className={styles.header}>{item.title}</h2>
@@ -222,6 +202,25 @@ const Cards: FC = () => {
               </span>
             </span>
           </div>
+          {isIgaming && (
+            <div className={styles.covers}>
+              <GameCovers />
+            </div>
+          )}
+          {image && (
+            <div className={styles.preview}>
+              <Image
+                src={image}
+                alt=""
+                fill
+                sizes={
+                  isWide
+                    ? '(max-width: 960px) 100vw, 560px'
+                    : '(max-width: 640px) 100vw, 400px'
+                }
+              />
+            </div>
+          )}
         </Link>
       </article>
     );

@@ -8,10 +8,10 @@ export default function GameCovers() {
       {['first', 'second'].map(game => (
         <span key={game} className={styles[game]} aria-hidden="true">
           <Image
-            src="/images/projects/igaming/igaming-screen-03.webp"
+            src="/images/projects/igaming/igaming-03.webp"
             alt=""
             width={1200}
-            height={793}
+            height={728}
             sizes="(max-width: 600px) 750px, 1080px"
           />
         </span>

@@ -17,7 +17,7 @@ const DynamicSlider = dynamic(() => import('@/ui/slider/Slider'), {
 });
 
 const featuredSlugs = new Set([
-  'recompro',
+  'recom',
   'igaming',
   'mhs-one',
   'the-mhs',

@@ -3,7 +3,7 @@
   display: block;
   position: relative;
   overflow: hidden;
-  aspect-ratio: 90 / 114;
+  aspect-ratio: 105.7 / 133.8;
   border-radius: 12px;
 }
 
@@ -11,14 +11,14 @@
 .second img {
   position: absolute;
   max-width: none;
-  width: calc(1200 / 90 * 100%);
+  width: calc(1200 / 105.7 * 100%);
   height: auto;
-  top: calc(-176 / 114 * 100%);
+  top: calc(-91.3 / 133.8 * 100%);
 }
 
 .first img {
-  left: calc(-387 / 90 * 100%);
+  left: calc(-333.2 / 105.7 * 100%);
 }
 .second img {
-  left: calc(-797 / 90 * 100%);
+  left: calc(-814.5 / 105.7 * 100%);
 }

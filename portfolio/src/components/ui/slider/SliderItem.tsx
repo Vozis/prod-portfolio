@@ -3,8 +3,6 @@ import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { FC } from 'react';
 
-import GameCovers from '@/components/screens/project/GameCovers';
-
 import { IProjectItem } from '@/shared/types/projects.interface';
 
 import styles from './Slider.module.scss';
@@ -20,15 +18,9 @@ const SliderItem: FC<{ slide: IProjectItem }> = ({ slide }) => {
         <span>{t('featured')}</span>
         <span aria-hidden="true">↗</span>
       </div>
-      {slide.slug === 'igaming' ? (
-        <div className={styles.art}>
-          <GameCovers />
-        </div>
-      ) : (
-        <div className={styles.typeArt} aria-hidden="true">
-          {slide.title}
-        </div>
-      )}
+      <div className={styles.typeArt} aria-hidden="true">
+        {slide.title}
+      </div>
       <div className={styles.slideText}>
         <p>{slide.category}</p>
         <h2>{slide.title}</h2>

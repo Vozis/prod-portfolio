@@ -17,14 +17,14 @@ const Slider: FC<{ items: IProjectItem[] }> = ({ items }) => {
   const t = useTranslations('home');
   const isMobile = useMediaQuery('(max-width:900px)');
   const ref = useRef<SwiperRef>(null);
-  const [active, setActive] = useState(1);
+  const [active, setActive] = useState(0);
   return (
     <div className={styles.sliderShell}>
       <Swiper
         ref={ref}
         className={styles.slider}
         centeredSlides
-        initialSlide={1}
+        initialSlide={0}
         autoHeight={isMobile}
         spaceBetween={isMobile ? 20 : 50}
         slidesPerView={1}

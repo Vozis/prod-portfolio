@@ -63,7 +63,7 @@ const ProjectPage: NextPage<ProjectPageProps> = ({
             <div className={styles.igamingSummary}>
               <p>{t('contribution')}</p>
               <div>{t('summary')}</div>
-              <p>{t('site')}</p>
+              <small>{t('site')}</small>
             </div>
           )}
         </header>
@@ -107,8 +107,8 @@ const ProjectPage: NextPage<ProjectPageProps> = ({
                     <p>{item.solution}</p>
                   </div>
                 </div>
-                {project.slug === 'recompro' && index === 0 && (
-                  <ProjectVisual name="recompro-documents" en={en} />
+                {project.slug === 'recom' && index === 0 && (
+                  <ProjectVisual name="recom-documents" en={en} />
                 )}
                 <figure className={styles.flow}>
                   <figcaption>{item.flowLabel}</figcaption>

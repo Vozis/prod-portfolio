@@ -141,9 +141,12 @@
 
 .cardLink {
   display: flex;
+  --pad: clamp(24px, 3vw, 34px);
+  flex-direction: column;
+  gap: 22px;
   height: 100%;
   min-height: 290px;
-  padding: clamp(24px, 3vw, 34px);
+  padding: var(--pad);
   color: inherit;
 }
 
@@ -152,42 +155,57 @@
   outline-offset: -6px;
 }
 
-.imageContainer {
-  position: absolute;
-  inset: 0 0 0 auto;
-  width: 38%;
-  display: flex;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.imageFrame {
+.preview {
   position: relative;
-  flex: 1;
-  height: 100%;
+  flex: none;
+  height: 190px;
+  margin: auto calc(-1 * var(--pad)) calc(-1 * var(--pad)) 0;
   overflow: hidden;
+  border-radius: 14px 0 0 0;
+  box-shadow: 0 10px 34px rgba(20, 10, 16, 0.22);
 }
 
-.imageFrame img {
+.preview img {
   object-fit: cover;
+  object-position: left top;
   transition: transform 0.4s ease;
 }
 
-.cardLink:hover .imageFrame img {
+.cardLink:hover .preview img {
   transform: scale(1.03);
 }
 
-.igaming .imageContainer {
-  width: 40%;
-  padding: 20px;
+.covers {
+  display: flex;
   gap: 12px;
-  align-items: center;
+  justify-content: flex-start;
 }
 
-.igaming .imageContainer > span {
-  flex: 1;
+.covers > span {
+  width: 110px;
   border-radius: 14px;
   overflow: hidden;
+}
+
+.wide .cardLink {
+  flex-direction: row;
+  gap: 24px;
+}
+
+.wide.hasImage .content {
+  flex: 0 0 44%;
+}
+
+.wide .preview {
+  flex: 1;
+  height: auto;
+  margin: 0 calc(-1 * var(--pad)) calc(-1 * var(--pad)) 0;
+}
+
+.wide .covers {
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
 }
 
 .card .content {
@@ -203,10 +221,6 @@
   align-items: flex-start;
   gap: 12px;
   width: 100%;
-}
-
-.hasImage .content {
-  max-width: 58%;
 }
 
 .category {
@@ -289,12 +303,20 @@
   .card:last-child:nth-child(odd) {
     grid-column: 1 / -1;
   }
-  .imageContainer,
-  .igaming .imageContainer {
-    opacity: 0.22;
+  .wide .cardLink {
+    flex-direction: column;
   }
-  .hasImage .content {
-    max-width: 90%;
+  .wide.hasImage .content {
+    flex: none;
+  }
+  .wide .preview {
+    flex: none;
+    height: 190px;
+    margin: auto calc(-1 * var(--pad)) calc(-1 * var(--pad)) 0;
+  }
+  .wide .covers {
+    flex: none;
+    justify-content: flex-start;
   }
 }
 
@@ -303,41 +325,22 @@
     grid-template-columns: 1fr;
   }
 
-  .wide {
-    grid-column: auto;
-  }
-
   .card,
   .cardLink {
     min-height: 250px;
-  }
-
-  .imageContainer {
-    width: 36%;
-    opacity: 0.18;
-  }
-
-  .igaming .imageContainer {
-    width: 44%;
-    padding: 12px;
-    opacity: 0.18;
-  }
-
-  .hasImage .content {
-    max-width: 82%;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .filterTab,
   .card,
-  .imageFrame img,
+  .preview img,
   .arrow {
     transition: none;
   }
 
   .card:hover,
-  .cardLink:hover .imageFrame img,
+  .cardLink:hover .preview img,
   .card:hover .arrow {
     transform: none;
   }

@@ -30,7 +30,7 @@ export const projectCases: Record<string, ProjectCase[]> = {
       flow: ['Внешний провайдер', 'Доменный сервис', 'NATS', 'Backend платформы'],
     },
   ],
-  recompro: [
+  recom: [
     {
       title: 'Генерация документов',
       task: 'Документы должны формироваться на основе связанных данных компаний, объектов и помещений.',
@@ -43,7 +43,7 @@ export const projectCases: Record<string, ProjectCase[]> = {
       task: 'Работа с письмами и почтовыми ящиками должна быть доступна в самой платформе.',
       solution: 'Для проекта с нуля создан собственный почтовый сервер с API на Python и Flask, Postfix и Dovecot. В платформе предусмотрена работа с ящиками, сообщениями, вложениями, черновиками и контактами.',
       flowLabel: 'Схема работы почты',
-      flow: ['Recompro', 'Почтовый API', 'Postfix и Dovecot', 'Почтовые ящики'],
+      flow: ['Recom', 'Почтовый API', 'Postfix и Dovecot', 'Почтовые ящики'],
     },
     {
       title: 'DevOps и восстановление',
