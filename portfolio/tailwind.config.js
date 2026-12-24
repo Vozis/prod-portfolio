@@ -11,26 +11,40 @@ module.exports = {
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
     './src/app/**/*.{js,ts,jsx,tsx,mdx}',
   ],
+  safelist: [
+    'animate-pulse',
+    'bg-gray-100',
+    'bg-gray-200',
+    'rounded-lg',
+    'text-red-900',
+    'border-red-900',
+  ],
   theme: {
-    // colors: {
-    //   primary,
-    //   transparent: colors.transparent,
-    //   black: colors.black,
-    //   white: colors.white,
-    //   yellow: {
-    //     700: '#E6BF5D',
-    //   },
-    //   gray: {
-    //     300: '#d4d4d4',
-    //     400: '#a3a3a3',
-    //     500: '#737373',
-    //     600: '#525252',
-    //     700: '#404040',
-    //     800: '#262626',
-    //     900: '#171717',
-    //     950: '#0D0D0D',
-    //   },
-    // },
+    colors: {
+      primary,
+      transparent: colors.transparent,
+      black: colors.black,
+      white: colors.white,
+      gray: {
+        100: '#f5f5f5',
+        200: '#e5e5e5',
+        300: '#d4d4d4',
+        400: '#a3a3a3',
+        500: '#737373',
+        600: '#525252',
+        700: '#404040',
+        800: '#262626',
+        900: '#171717',
+        950: '#0D0D0D',
+      },
+      red: {
+        700: '#C43E2E',
+        900: '#7f1d1d', // Добавляем недостающий цвет для Navigation
+      },
+      yellow: {
+        700: '#E6BF5D',
+      },
+    },
     extend: {
       gridTemplateAreas: {
         'layout': [
@@ -90,10 +104,20 @@ module.exports = {
             transform: 'scale(1)',
           },
         },
+        fadeIn: {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
+        },
+        slideUp: {
+          '0%': { transform: 'translateY(20px)', opacity: '0' },
+          '100%': { transform: 'translateY(0)', opacity: '1' },
+        },
       },
       animation: {
         fade: 'fade .5s ease-in-out',
         scaleIn: 'scaleIn .35s ease-in-out',
+        'fade-in': 'fadeIn 0.3s ease-in-out',
+        'slide-up': 'slideUp 0.3s ease-out',
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
