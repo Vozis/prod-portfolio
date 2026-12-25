@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FC, useMemo, useState } from 'react';
 
-import GameCovers from '@/components/screens/project/GameCovers';
+import ArrowIcon from '@/components/ui/ArrowIcon';
 
 import { IProjectItem } from '@/shared/types/projects.interface';
 
@@ -164,7 +164,6 @@ const Cards: FC = () => {
     const isWide = useBentoSpans && WIDE_SLUGS.has(item.slug);
     const tone = CARD_TONE[item.slug] ?? 'surface';
     const image = artwork[item.slug];
-    const isIgaming = item.slug === 'igaming';
     const highlights = HIGHLIGHTS[item.slug]
       ? en
         ? HIGHLIGHTS[item.slug].en
@@ -174,7 +173,7 @@ const Cards: FC = () => {
     return (
       <article
         key={item.id}
-        className={`${styles.card} ${styles[`tone_${tone}`]} ${isWide ? styles.wide : ''} ${isIgaming ? styles.igaming : ''} ${image || isIgaming ? styles.hasImage : ''}`}
+        className={`${styles.card} ${styles[`tone_${tone}`]} ${isWide ? styles.wide : ''} ${image ? styles.hasImage : ''}`}
       >
         <Link href={`/projects/${item.slug}`} className={styles.cardLink}>
           <div className={styles.content}>
@@ -198,15 +197,10 @@ const Cards: FC = () => {
             <span className={styles.more}>
               <span>{t('more')}</span>
               <span className={styles.arrow} aria-hidden="true">
-                →
+                <ArrowIcon direction="right" />
               </span>
             </span>
           </div>
-          {isIgaming && (
-            <div className={styles.covers}>
-              <GameCovers />
-            </div>
-          )}
           {image && (
             <div className={styles.preview}>
               <Image

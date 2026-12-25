@@ -1,9 +1,10 @@
 import { FaGoogle } from '@react-icons/all-files/fa/FaGoogle';
-import { FaLongArrowAltRight } from '@react-icons/all-files/fa/FaLongArrowAltRight';
 import { FaTelegram } from '@react-icons/all-files/fa/FaTelegram';
 import { FaWhatsapp } from '@react-icons/all-files/fa/FaWhatsapp';
 import { useRouter } from 'next/router';
 import React, { FC } from 'react';
+
+import ArrowIcon from '@/components/ui/ArrowIcon';
 
 import styles from './Footer.module.scss';
 
@@ -18,7 +19,7 @@ const Footer: FC = () => {
           }
         >
           {en ? 'Get in touch' : 'До встречи'}
-          <FaLongArrowAltRight className={'mt-0.5'} />
+          <ArrowIcon direction="right" className="mt-0.5" />
         </p>
 
         <div className={styles.socials}>

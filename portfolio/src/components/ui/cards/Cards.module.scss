@@ -175,18 +175,6 @@
   transform: scale(1.03);
 }
 
-.covers {
-  display: flex;
-  gap: 12px;
-  justify-content: flex-start;
-}
-
-.covers > span {
-  width: 110px;
-  border-radius: 14px;
-  overflow: hidden;
-}
-
 .wide .cardLink {
   flex-direction: row;
   gap: 24px;
@@ -200,12 +188,6 @@
   flex: 1;
   height: auto;
   margin: 0 calc(-1 * var(--pad)) calc(-1 * var(--pad)) 0;
-}
-
-.wide .covers {
-  flex: 1;
-  align-items: center;
-  justify-content: flex-end;
 }
 
 .card .content {
@@ -313,10 +295,6 @@
     flex: none;
     height: 190px;
     margin: auto calc(-1 * var(--pad)) calc(-1 * var(--pad)) 0;
-  }
-  .wide .covers {
-    flex: none;
-    justify-content: flex-start;
   }
 }
 

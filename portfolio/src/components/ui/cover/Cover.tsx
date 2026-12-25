@@ -1,7 +1,7 @@
-import { FaArrowRight } from '@react-icons/all-files/fa/FaArrowRight';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 
+import ArrowIcon from '@/components/ui/ArrowIcon';
 import styles from '@/components/screens/home/Home.module.scss';
 
 const Cover = () => {
@@ -17,12 +17,12 @@ const Cover = () => {
         <Link href="/projects" className={styles.primaryAction}>
           <span>{t('projects')}</span>
           <span className={styles.actionIcon} aria-hidden="true">
-            <FaArrowRight />
+            <ArrowIcon direction="right" />
           </span>
         </Link>
         <Link href="/ai" className={styles.secondaryAction}>
           <span>{t('ai')}</span>
-          <FaArrowRight aria-hidden="true" />
+          <ArrowIcon direction="right" />
         </Link>
       </div>
       <div className={styles.disciplines}>

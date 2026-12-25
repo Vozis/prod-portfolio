@@ -1,14 +1,13 @@
-import { FaArrowDown } from '@react-icons/all-files/fa/FaArrowDown';
-import { FaArrowUp } from '@react-icons/all-files/fa/FaArrowUp';
 import cn from 'clsx';
 import React, { FC, useState } from 'react';
 import { useSwiper, useSwiperSlide } from 'swiper/react';
+
+import ArrowIcon from '@/components/ui/ArrowIcon';
 
 interface IArrowButton extends React.HTMLAttributes<HTMLDivElement> {
   variant: 'prev' | 'next';
   clickHandler?: () => void;
 }
-
 
 const ArrowButton: FC<IArrowButton> = ({
   className,
@@ -34,7 +33,7 @@ const ArrowButton: FC<IArrowButton> = ({
         ['text-gray-500']: isTrue,
       })}
     >
-      {isPrev ? <FaArrowUp /> : <FaArrowDown />}
+      {isPrev ? <ArrowIcon direction="up" /> : <ArrowIcon direction="down" />}
     </button>
   );
 };

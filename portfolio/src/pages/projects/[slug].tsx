@@ -4,10 +4,10 @@ import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 
+import ArrowIcon from '@/components/ui/ArrowIcon';
 import ProjectVisual, {
   ProjectGallery,
 } from '@/components/screens/project/ProjectVisual';
-import GameCovers from '@/components/screens/project/GameCovers';
 
 import LinkButton from '@/ui/button/LinkButton';
 
@@ -50,7 +50,7 @@ const ProjectPage: NextPage<ProjectPageProps> = ({
     >
       <article className={styles.project}>
         <Link className={styles.back} href="/projects">
-          ← {t('back')}
+          <ArrowIcon direction="left" /> {t('back')}
         </Link>
         <header className={styles.header}>
           <p className={styles.kicker}>{project.category}</p>
@@ -69,27 +69,6 @@ const ProjectPage: NextPage<ProjectPageProps> = ({
         </header>
 
         <ProjectGallery slug={project.slug} en={en} />
-
-        {project.slug === 'igaming' && (
-          <div className={styles.visual}>
-            <div className={styles.gameArt}>
-              <div className={styles.artIntro}>
-                <span>iGaming</span>
-                <strong>
-                  {en
-                    ? 'Platform, games and integrations'
-                    : 'Платформа, игры и интеграции'}
-                </strong>
-                <p>
-                  {en
-                    ? 'Full-stack development, architecture and service evolution'
-                    : 'Full-stack разработка, архитектура и развитие сервисов'}
-                </p>
-              </div>
-              <GameCovers />
-            </div>
-          </div>
-        )}
 
         {cases.length > 0 && project.slug !== 'igaming' && (
           <div className={styles.cases}>
@@ -187,7 +166,7 @@ const ProjectPage: NextPage<ProjectPageProps> = ({
         <Link href={`/projects/${nextProject.slug}`} className={styles.next}>
           <span>{t('next')}</span>
           <strong>
-            {nextProject.title} <span aria-hidden="true">→</span>
+            {nextProject.title} <span aria-hidden="true"><ArrowIcon direction="right" /></span>
           </strong>
         </Link>
       </article>
